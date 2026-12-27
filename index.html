@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
   --accent: #d4342a;
   --accent2: #1a6b3c;
   --highlight: #f0c040;
-  --muted: #7a736a;
+  --muted: #6b645a;
   --card-bg: #fffdf7;
   --border: #d0c8b8;
   --sidebar-w: 260px;
@@ -26,8 +26,8 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
 .sidebar-logo { padding:1.5rem 1.4rem 1rem; border-bottom:1px solid rgba(255,255,255,0.1); cursor:pointer; }
 .sidebar-logo h2 { font-family:'Playfair Display',serif; font-size:1.25rem; line-height:1.2; }
 .sidebar-logo h2 span { color:var(--highlight); font-style:italic; }
-.sidebar-logo p { font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-top:0.3rem; }
-.sb-section { font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.3); padding:0.9rem 1.4rem 0.3rem; }
+.sidebar-logo p { font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.62); margin-top:0.3rem; }
+.sb-section { font-family:'Space Mono',monospace; font-size:0.5rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.62); padding:0.9rem 1.4rem 0.3rem; }
 .nav-item { display:flex; align-items:center; gap:0.7rem; padding:0.6rem 1.4rem; font-size:0.8rem; color:rgba(255,255,255,0.6); cursor:pointer; transition:all 0.15s; border-left:3px solid transparent; }
 .nav-item:hover { background:rgba(255,255,255,0.07); color:var(--paper); }
 .nav-item.active { color:var(--highlight); border-left-color:var(--highlight); background:rgba(240,192,64,0.08); }
@@ -73,7 +73,7 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
 /* PAGE STRUCTURE */
 .section-label { font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--muted); border-top:2px solid var(--ink); padding-top:0.4rem; margin-bottom:1.1rem; }
 .page-header { background:var(--ink); color:var(--paper); padding:1.8rem 3rem 1.4rem; width:calc(100vw - var(--sidebar-w)); max-width:none; box-sizing:border-box; display:block; }
-.back-btn { font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); cursor:pointer; margin-bottom:0.7rem; display:inline-flex; align-items:center; gap:0.35rem; background:none; border:none; }
+.back-btn { font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7); cursor:pointer; margin-bottom:0.7rem; display:inline-flex; align-items:center; gap:0.35rem; background:none; border:none; }
 .back-btn:hover { color:var(--highlight); }
 .page-header h1 { font-family:'Playfair Display',serif; font-size:clamp(1.5rem,3.5vw,2.4rem); font-weight:700; line-height:1.15; margin-bottom:0.35rem; }
 .page-header h1 em { color:var(--highlight); font-style:italic; }
@@ -317,14 +317,51 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
   .btn-primary, .btn-secondary, .report-actions { display:none!important; }
   body::before { display:none; }
 }
+
+/* Accessibility & responsive additions */
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+#sidebar :focus-visible, #sidebarToggle:focus-visible, #lightbox :focus-visible { outline-color:var(--highlight); }
+.lb-zoom { position:absolute; top:1rem; left:1.5rem; z-index:2; background:var(--highlight); color:var(--ink); border:none; font-family:'Space Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; padding:0.5rem 0.8rem; cursor:pointer; }
+.lb-close { z-index:2; }
+#lbScroll { max-width:100%; max-height:100%; display:flex; align-items:center; justify-content:center; }
+#lightbox.zoomed { align-items:stretch; justify-content:stretch; padding:3.5rem 0.5rem 0.5rem; }
+#lightbox.zoomed #lbScroll { overflow:auto; width:100%; height:100%; display:block; cursor:grab; }
+#lightbox.zoomed img { max-width:none; max-height:none; width:max(100%,1800px); height:auto; }
+@media (max-width:768px) { .home-hero, .page-header { width:100%!important; } .page-header { padding-top:3.6rem; } .home-hero { padding-top:4rem; } }
+html, body { max-width:100%; overflow-x:hidden; }
+img, video, iframe { max-width:100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:0.01ms!important; animation-iteration-count:1!important; transition-duration:0.01ms!important; scroll-behavior:auto!important; }
+}
+/* Ergänzungen 27.12.2026 */
+.home-intro a, .g-body a { color:#a8281f; }
+.mm-text summary { margin-left:0; }
+.mm-img { width:100%; height:auto; display:block; cursor:zoom-in; }
+.mm-text { background:var(--card-bg); border:1px solid var(--border); border-top:none; }
+.mm-text summary { padding:0.7rem 1rem; font-size:0.84rem; font-weight:500; cursor:pointer; }
+.mm-text > div { padding:0 1.2rem 1rem; }
+.mm-text h3 { font-family:'Playfair Display',serif; font-size:0.98rem; margin:0.8rem 0 0.3rem; }
+.mm-text h3 span { font-family:'DM Sans',sans-serif; font-weight:400; font-size:0.82rem; color:var(--muted); }
+.mm-text ul { margin-left:1.2rem; font-size:0.84rem; line-height:1.7; }
+.g-ex, .fc-tool-best { font-family:'DM Sans',sans-serif; font-size:0.78rem; }
+.claim-source, .reading-desc, .tb-desc, .fc-tool-desc { font-size:0.8rem; }
+.mc-option.wrong, .tf-btn.wrong, .topic-pill { color:#a8281f; }
+.matched-wrong { color:#a8281f!important; }
+#site-footer { position:relative!important; left:auto!important; z-index:1!important; margin-left:var(--sidebar-w); padding:0.9rem 2rem!important; }
+#lightbox.zoomed.tall img { width:max(100%,600px); }
+#page-home.active { padding-bottom:0; }
+#main:has(#page-home.active) { min-height:0; }
+@media (max-width:768px) { #site-footer { padding:1rem 1.2rem!important; } }
+@media print { #site-footer { display:none!important; } }
 </style>
 </head>
 <body>
 
 <!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLightbox()">
-  <button class="lb-close" onclick="closeLightbox()">✕</button>
-  <img id="lightboxImg" src="" alt="">
+<div id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Enlarged mind map">
+  <button class="lb-close" onclick="event.stopPropagation();closeLightbox()" aria-label="Close enlarged image">✕</button>
+  <button class="lb-zoom" id="lbZoom" onclick="event.stopPropagation();toggleZoom()" aria-pressed="false">Zoom to full size</button>
+  <div id="lbScroll" onclick="event.stopPropagation()"><img id="lightboxImg" src="" alt=""></div>
 </div>
 
 <!-- FIX #8: Mind Map Popup HTML (was missing entirely) -->
@@ -335,7 +372,7 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
         <span id="mmPopupTag"></span>
         <span id="mmPopupTitle"></span>
       </div>
-      <button id="mmPopupClose" onclick="document.getElementById('mmPopup').style.display='none';document.getElementById('mmPopup').classList.remove('open');document.body.style.overflow='';">✕</button>
+      <button id="mmPopupClose" aria-label="Close" onclick="document.getElementById('mmPopup').style.display='none';document.getElementById('mmPopup').classList.remove('open');document.body.style.overflow='';">✕</button>
     </div>
     <div id="mmPopupBody"></div>
   </div>
@@ -345,7 +382,7 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
 <div id="glossaryOverlay" onclick="toggleGlossaryDrawer()"></div>
 
 <!-- FIX #9: Sidebar Toggle Button (was missing from HTML) -->
-<button id="sidebarToggle" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menu">☰</button>
+<button id="sidebarToggle" onclick="toggleSidebar()" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">☰</button>
 
 <!-- ===== SIDEBAR ===== -->
 <aside id="sidebar">
@@ -388,11 +425,12 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
     <p>We live in an age of unprecedented media abundance. Every day, billions of people consume news, entertainment, and opinion through an ever-expanding range of platforms — from century-old newspapers to AI-generated video feeds. Media does not simply <strong>reflect</strong> the world; it actively <strong>shapes</strong> it.</p>
     <p>The way stories are selected, framed, and distributed determines which voices are heard, which events are considered important, and how social and political issues are understood. Understanding how media works — its structures, its economics, its power — is one of the most important critical skills of the 21st century.</p>
     <p>This resource explores two interconnected dimensions: first, how the <strong>media landscape itself has transformed</strong> in the digital age; and second, how this transformation has affected the <strong>individual and society</strong> — from access to information, to entertainment, to manipulation and disinformation.</p>
+    <p><strong>Where people get their news in 2026:</strong> according to the <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary" target="_blank" rel="noopener">Reuters Institute Digital News Report 2026</a> (48 markets), social media and video networks are now the most widely used way of getting news online (used by 54%), ahead of news websites and apps (51%). YouTube (34%), Instagram (26%) and TikTok (20%) are growing video-led sources, while Facebook (43%) remains the largest single platform for news. <strong>AI chatbots</strong> such as ChatGPT or Gemini are a new gateway: 10% use them for news each week (16% of under-35s). At the same time, trust in news has fallen to 37%, and 62% are concerned about fake news online.</p>
   </div>
   <div class="stats-row">
-    <div class="stat-item"><div class="stat-num">5.5bn</div><div class="stat-label"><a href="https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">Internet users worldwide (ITU, 2024) ↗</a></div></div>
-    <div class="stat-item"><div class="stat-num">29%</div><div class="stat-label"><a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024/dnr-executive-summary" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">Adults use social media as main news source (Reuters Institute, 2024) ↗</a></div></div>
-    <div class="stat-item"><div class="stat-num">265+</div><div class="stat-label"><a href="https://pressgazette.co.uk/news/uk-local-newspaper-closures-at-least-265-local-newspaper-titles-gone-since-2005-but-pace-of-decline-has-slowed/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">UK local papers closed since 2005 (Press Gazette, 2024) ↗</a></div></div>
+    <div class="stat-item"><div class="stat-num">6.3bn</div><div class="stat-label"><a href="https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">Internet users worldwide, 76% of people (ITU, 2026) ↗</a></div></div>
+    <div class="stat-item"><div class="stat-num">30%</div><div class="stat-label"><a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">Say social media &amp; video networks are their main news source, 48 markets (Reuters Institute, Digital News Report 2026) ↗</a></div></div>
+    <div class="stat-item"><div class="stat-num">265</div><div class="stat-label"><a href="https://pressgazette.co.uk/news/uk-local-newspaper-closures-at-least-265-local-newspaper-titles-gone-since-2005-but-pace-of-decline-has-slowed/" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);">Net loss of UK local newspaper titles, 2005 to August 2020 (Press Gazette, 2020) ↗</a></div></div>
   </div>
   <div style="padding:0 3rem 1rem;"><div class="section-label">Explore the Topics</div></div>
   <div class="topic-grid">
@@ -449,14 +487,15 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:2rem;">Overview Mind Map <span style="font-weight:400;font-family:'DM Sans',sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);font-size:0.78rem;">— <span style="color:var(--accent);">📖 Glossary</span> opens right</span></div>
+    <div class="section-label" style="margin-top:2rem;">Overview Mind Map <span style="font-weight:400;font-family:'DM Sans',sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);font-size:0.78rem;">— “Key Terms” opens the glossary on the right</span></div>
 
     <div style="position:relative;margin-bottom:2rem;">
-      <button id="glossaryToggleBtn" onclick="toggleGlossaryDrawer()" style="position:absolute;top:0;right:0;z-index:10;background:var(--ink);color:var(--highlight);border:none;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;cursor:pointer;">📖 Key Terms</button>
+      <button id="glossaryToggleBtn" onclick="toggleGlossaryDrawer()" style="display:block;margin:0 0 0.5rem auto;background:var(--ink);color:var(--highlight);border:none;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;cursor:pointer;">📖 Key Terms</button>
       <div style="border:1px solid var(--border);background:var(--card-bg);padding:0.7rem;">
-        <img src="The Media - The Changing Media Landscape.png" alt="Mind Map: The Changing Media Landscape" style="width:100%;display:block;cursor:zoom-in;" onclick="openLightbox(this.src)">
+        <picture><source media="(max-width:768px)" srcset="mindmap-changing-media-landscape-mobile.webp" width="1200" height="5271"><img class="mm-img" src="mindmap-changing-media-landscape.webp" width="3000" height="1986" loading="lazy" alt="Mind map: The Changing Media Landscape. Four branches: Traditional Media, Modern Digital Media, Central Developments and Media Literacy. The full text follows below the image." onclick="openLightbox(this.currentSrc || this.src, this)"></picture>
         <div class="video-caption" style="background:var(--ink);">Mind Map — The Changing Media Landscape</div>
       </div>
+      <details class="mm-text"><summary>Text version of the mind map</summary><div><h3>Traditional Media <span>(one-to-many)</span></h3><ul><li><strong>One sender, many receivers:</strong> A broadcaster or publisher addresses a largely passive mass audience.</li><li><strong>Print and broadcasting:</strong> Broadsheets, tabloids, news agencies, public broadcasters and commercial stations.</li><li><strong>Core characteristics:</strong> One-way communication, editorial gatekeeping and fixed publication cycles.</li></ul><h3>Modern Digital Media <span>(many-to-many)</span></h3><ul><li><strong>Every user can be a sender:</strong> People consume, create and share content at the same time.</li><li><strong>Platforms and new voices:</strong> Social media, streaming, podcasts, influencers and citizen journalists.</li><li><strong>Core characteristics:</strong> Interactive, available 24/7 and personalised by algorithms.</li></ul><h3>Central Developments <span>(a changing industry)</span></h3><ul><li><strong>Decline of print:</strong> Circulation and advertising revenue fall as readers and advertisers move online.</li><li><strong>Media convergence:</strong> Traditional outlets combine print, audio, video and social media.</li><li><strong>New media professions:</strong> Social media managers, SEO experts and professional content creators.</li></ul><h3>Media Literacy <span>(skills and values)</span></h3><ul><li><strong>Fact-checking:</strong> Verify a claim before you believe it or share it.</li><li><strong>News and opinion:</strong> News reports verified facts. Opinion comments on them.</li><li><strong>Critical questions:</strong> Who is speaking? With what intention? For whom?</li><li><strong>Press freedom:</strong> A cornerstone of democracy: the right to publish without government interference.</li></ul></div></details>
     </div>
   </div>
 </div>
@@ -492,14 +531,15 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
       </div>
     </div>
 
-    <div class="section-label">Overview Mind Map <span style="font-weight:400;font-family:'DM Sans',sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);font-size:0.78rem;">— <span style="color:var(--accent);">📖 Glossary</span> opens right</span></div>
+    <div class="section-label">Overview Mind Map <span style="font-weight:400;font-family:'DM Sans',sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);font-size:0.78rem;">— “Key Terms” opens the glossary on the right</span></div>
 
     <div style="position:relative;margin-bottom:2rem;">
-      <button id="t2GlossaryBtn" onclick="toggleT2Glossary()" style="position:absolute;top:0;right:0;z-index:10;background:var(--ink);color:var(--highlight);border:none;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;cursor:pointer;">📖 Key Terms</button>
+      <button id="t2GlossaryBtn" onclick="toggleT2Glossary()" style="display:block;margin:0 0 0.5rem auto;background:var(--ink);color:var(--highlight);border:none;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;cursor:pointer;">📖 Key Terms</button>
       <div style="border:1px solid var(--border);background:var(--card-bg);padding:0.7rem;">
-        <img src="The Media - Impact on Individual and Society.png" alt="Mind Map: Media Impact on Individual and Society" style="width:100%;display:block;cursor:zoom-in;" onclick="openLightbox(this.src)">
+        <picture><source media="(max-width:768px)" srcset="mindmap-media-impact-mobile.webp" width="1200" height="5835"><img class="mm-img" src="mindmap-media-impact.webp" width="3000" height="2234" loading="lazy" alt="Mind map: The Impact of the Media on Individual and Society. Four branches: Information, Entertainment, Manipulation and Media Literacy. The full text follows below the image." onclick="openLightbox(this.currentSrc || this.src, this)"></picture>
         <div class="video-caption" style="background:var(--ink);">Mind Map — Media Impact on Individual &amp; Society</div>
       </div>
+      <details class="mm-text"><summary>Text version of the mind map</summary><div><h3>Information <span>(the functional role)</span></h3><ul><li><strong>Access to global news:</strong> Events, knowledge and different perspectives are available around the clock.</li><li><strong>Fact-checking:</strong> Sources are verified before information is used or shared.</li><li><strong>News and opinion:</strong> News reports verified facts. Opinion comments on them.</li></ul><h3>Entertainment <span>(the cultural influence)</span></h3><ul><li><strong>Streaming and gaming:</strong> On-demand services replace fixed schedules with personal choice.</li><li><strong>Influencers:</strong> Content creators shape consumer behaviour and public opinion.</li><li><strong>Beauty ideals:</strong> Idealised bodies and lifestyles can harm self-image and raise unrealistic expectations.</li></ul><h3>Manipulation <span>(risks for individual and society)</span></h3><ul><li><strong>Disinformation:</strong> False information is spread deliberately, often for political or financial gain.</li><li><strong>Filter bubbles and echo chambers:</strong> Algorithms and like-minded groups can reinforce existing beliefs.</li><li><strong>Framing and bias:</strong> Word choice guides perception: “freedom fighters” or “terrorists”.</li><li><strong>Data misuse and deepfakes:</strong> Examples: the Cambridge Analytica data scandal and AI-generated video.</li><li><strong>Cyberbullying and hate speech:</strong> Harassment and dehumanising language spread quickly online.</li></ul><h3>Media Literacy <span>(the analytical defence)</span></h3><ul><li><strong>Critical questions:</strong> Who is speaking? With what intention? For whom?</li><li><strong>Persuasive language:</strong> Recognise techniques that appeal to emotions and beliefs.</li><li><strong>Reliability:</strong> Check the author, the source and the evidence.</li><li><strong>Privacy and rights:</strong> Protect personal data. Respect copyright and personality rights.</li></ul></div></details>
     </div>
 
   </div>
@@ -574,20 +614,20 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
 
     <div class="section-label">Phase 1 — Your Fact-Checking Toolkit</div>
     <div class="fc-tool-grid">
-      <div class="fc-tool-card" style="border-top-color:var(--accent);"><div class="fc-tool-name">🕵️ <a href="https://www.snopes.com" target="_blank">Snopes.com ↗</a></div><div class="fc-tool-desc">World's most well-known fact-checking site. Specialises in viral rumours, urban legends, and social media hoaxes.</div><div class="fc-tool-best">Best for: viral claims, chain emails, conspiracy theories.</div></div>
-      <div class="fc-tool-card" style="border-top-color:var(--accent2);"><div class="fc-tool-name">🏛️ <a href="https://www.factcheck.org" target="_blank">FactCheck.org ↗</a></div><div class="fc-tool-desc">Run by the Annenberg Public Policy Center. Focuses on political claims — politicians' statements, election claims, and policy debates.</div><div class="fc-tool-best">Best for: political speeches, election claims, government statistics.</div></div>
-      <div class="fc-tool-card" style="border-top-color:#b07c00;"><div class="fc-tool-name">📰 <a href="https://www.reuters.com/fact-check" target="_blank">Reuters Fact Check ↗</a></div><div class="fc-tool-desc">Fact-checking by one of the world's most trusted wire agencies. Strong on international stories and health misinformation.</div><div class="fc-tool-best">Best for: breaking news claims, health/science, international events.</div></div>
-      <div class="fc-tool-card" style="border-top-color:#6b3c8b;"><div class="fc-tool-name">🖼️ <a href="https://images.google.com/?action=su" target="_blank">Google Reverse Image ↗</a></div><div class="fc-tool-desc">Upload any image to find where it first appeared online. Essential for detecting images used out of context.</div><div class="fc-tool-best">Best for: checking if a photo is from a different event, year, or country.</div></div>
-      <div class="fc-tool-card" style="border-top-color:#1a3c6b;"><div class="fc-tool-name">🔎 <a href="https://www.tineye.com" target="_blank">TinEye ↗</a></div><div class="fc-tool-desc">Specialist reverse image search tracking where an image has appeared across the web with a precise timeline.</div><div class="fc-tool-best">Best for: finding original image source and date, detecting manipulations.</div></div>
-      <div class="fc-tool-card" style="border-top-color:var(--accent2);"><div class="fc-tool-name">🇬🇧 <a href="https://fullfact.org" target="_blank">Full Fact (UK) ↗</a></div><div class="fc-tool-desc">UK's leading independent fact-checking organisation. Focuses on British politics, NHS, and media claims. Charity-funded.</div><div class="fc-tool-best">Best for: UK political claims, NHS statistics, British tabloid headlines.</div></div>
+      <div class="fc-tool-card" style="border-top-color:var(--accent);"><div class="fc-tool-name">🕵️ <a href="https://www.snopes.com" target="_blank" rel="noopener">Snopes.com ↗</a></div><div class="fc-tool-desc">World's most well-known fact-checking site. Specialises in viral rumours, urban legends, and social media hoaxes.</div><div class="fc-tool-best">Best for: viral claims, chain emails, conspiracy theories.</div></div>
+      <div class="fc-tool-card" style="border-top-color:var(--accent2);"><div class="fc-tool-name">🏛️ <a href="https://www.factcheck.org" target="_blank" rel="noopener">FactCheck.org ↗</a></div><div class="fc-tool-desc">Run by the Annenberg Public Policy Center. Focuses on political claims — politicians' statements, election claims, and policy debates.</div><div class="fc-tool-best">Best for: political speeches, election claims, government statistics.</div></div>
+      <div class="fc-tool-card" style="border-top-color:#b07c00;"><div class="fc-tool-name">📰 <a href="https://www.reuters.com/fact-check" target="_blank" rel="noopener">Reuters Fact Check ↗</a></div><div class="fc-tool-desc">Fact-checking by one of the world's most trusted wire agencies. Strong on international stories and health misinformation.</div><div class="fc-tool-best">Best for: breaking news claims, health/science, international events.</div></div>
+      <div class="fc-tool-card" style="border-top-color:#6b3c8b;"><div class="fc-tool-name">🖼️ <a href="https://images.google.com/?action=su" target="_blank" rel="noopener">Google Reverse Image ↗</a></div><div class="fc-tool-desc">Upload any image to find where it first appeared online. Essential for detecting images used out of context.</div><div class="fc-tool-best">Best for: checking if a photo is from a different event, year, or country.</div></div>
+      <div class="fc-tool-card" style="border-top-color:#1a3c6b;"><div class="fc-tool-name">🔎 <a href="https://www.tineye.com" target="_blank" rel="noopener">TinEye ↗</a></div><div class="fc-tool-desc">Specialist reverse image search tracking where an image has appeared across the web with a precise timeline.</div><div class="fc-tool-best">Best for: finding original image source and date, detecting manipulations.</div></div>
+      <div class="fc-tool-card" style="border-top-color:var(--accent2);"><div class="fc-tool-name">🇬🇧 <a href="https://fullfact.org" target="_blank" rel="noopener">Full Fact (UK) ↗</a></div><div class="fc-tool-desc">Independent UK fact-checking organisation and registered charity. Focuses on British politics, NHS, and media claims.</div><div class="fc-tool-best">Best for: UK political claims, NHS statistics, British tabloid headlines.</div></div>
     </div>
 
     <div class="section-label">Phase 2 — Step-by-Step Method</div>
     <div class="fc-steps">
       <div class="fc-step"><div class="fc-step-num">1</div><div class="fc-step-content"><h4>Identify the Claim</h4><p>What exactly is being claimed? Who made it, when, and in what context? Separate facts from opinions before you begin researching.</p></div></div>
-      <div class="fc-step"><div class="fc-step-num">2</div><div class="fc-step-content"><h4>Check Fact-Checking Databases</h4><p>Has it already been verified or debunked?</p><div class="tool-links"><a class="tool-tag" href="https://snopes.com" target="_blank">Snopes</a><a class="tool-tag" href="https://factcheck.org" target="_blank">FactCheck.org</a><a class="tool-tag" href="https://reuters.com/fact-check" target="_blank">Reuters</a><a class="tool-tag" href="https://fullfact.org" target="_blank">Full Fact</a></div></div></div>
+      <div class="fc-step"><div class="fc-step-num">2</div><div class="fc-step-content"><h4>Check Fact-Checking Databases</h4><p>Has it already been verified or debunked?</p><div class="tool-links"><a class="tool-tag" href="https://snopes.com" target="_blank" rel="noopener">Snopes</a><a class="tool-tag" href="https://factcheck.org" target="_blank" rel="noopener">FactCheck.org</a><a class="tool-tag" href="https://reuters.com/fact-check" target="_blank" rel="noopener">Reuters</a><a class="tool-tag" href="https://fullfact.org" target="_blank" rel="noopener">Full Fact</a></div></div></div>
       <div class="fc-step"><div class="fc-step-num">3</div><div class="fc-step-content"><h4>Trace the Original Source</h4><p>Follow citations back to the primary source. Reputable journalism cites verifiable sources. Be sceptical of anonymous or circular references.</p></div></div>
-      <div class="fc-step"><div class="fc-step-num">4</div><div class="fc-step-content"><h4>Verify Images &amp; Videos</h4><p>Images are frequently taken out of context. Use reverse image search to check when and where an image was first published.</p><div class="tool-links"><a class="tool-tag" href="https://images.google.com" target="_blank">Google Images</a><a class="tool-tag" href="https://tineye.com" target="_blank">TinEye</a></div></div></div>
+      <div class="fc-step"><div class="fc-step-num">4</div><div class="fc-step-content"><h4>Verify Images &amp; Videos</h4><p>Images are frequently taken out of context. Use reverse image search to check when and where an image was first published.</p><div class="tool-links"><a class="tool-tag" href="https://images.google.com" target="_blank" rel="noopener">Google Images</a><a class="tool-tag" href="https://tineye.com" target="_blank" rel="noopener">TinEye</a></div></div></div>
       <div class="fc-step"><div class="fc-step-num">5</div><div class="fc-step-content"><h4>Cross-Reference Reputable Outlets</h4><p>Are established, independent news organisations also reporting this? If only partisan outlets cover it, treat it with caution.</p></div></div>
       <div class="fc-step"><div class="fc-step-num">6</div><div class="fc-step-content"><h4>Reach a Verdict</h4><p>Assign: <strong>True</strong>, <strong>False</strong>, <strong>Misleading</strong> (technically accurate but deceptive), or <strong>Unverifiable</strong>. Document your reasoning clearly.</p></div></div>
     </div>
@@ -605,20 +645,20 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
     <div class="section-label">Fact-Check Report Template</div>
     <div class="report-form">
       <h3>My Fact-Check Report</h3>
-      <div class="report-field"><label class="report-label">Claim (paste here)</label><textarea class="report-textarea" id="fc-claim" placeholder="Paste the exact claim you are investigating…" style="min-height:50px;"></textarea></div>
-      <div class="report-field"><label class="report-label">Original Source / Platform</label><input class="report-input" id="fc-source" placeholder="e.g. Facebook post, viral tweet, tabloid headline…"></div>
-      <div class="report-field"><label class="report-label">Sources I Consulted</label><textarea class="report-textarea" id="fc-sources-used" placeholder="List the fact-checking tools and outlets you used…" style="min-height:50px;"></textarea></div>
-      <div class="report-field"><label class="report-label">Evidence Found</label><textarea class="report-textarea" id="fc-evidence" placeholder="Summarise key evidence — both supporting and contradicting the claim."></textarea></div>
-      <div class="report-field"><label class="report-label">Verdict</label>
-        <div class="verdict-grid">
+      <div class="report-field"><label class="report-label" for="fc-claim">Claim (paste here)</label><textarea class="report-textarea" id="fc-claim" placeholder="Paste the exact claim you are investigating…" style="min-height:50px;"></textarea></div>
+      <div class="report-field"><label class="report-label" for="fc-source">Original Source / Platform</label><input class="report-input" id="fc-source" placeholder="e.g. Facebook post, viral tweet, tabloid headline…"></div>
+      <div class="report-field"><label class="report-label" for="fc-sources-used">Sources I Consulted</label><textarea class="report-textarea" id="fc-sources-used" placeholder="List the fact-checking tools and outlets you used…" style="min-height:50px;"></textarea></div>
+      <div class="report-field"><label class="report-label" for="fc-evidence">Evidence Found</label><textarea class="report-textarea" id="fc-evidence" placeholder="Summarise key evidence — both supporting and contradicting the claim."></textarea></div>
+      <div class="report-field"><span class="report-label" id="fc-verdict-label">Verdict</span>
+        <div class="verdict-grid" role="group" aria-labelledby="fc-verdict-label">
           <div class="verdict-btn" onclick="setVerdict(this,'true')">✓ True</div>
           <div class="verdict-btn" onclick="setVerdict(this,'false')">✗ False</div>
           <div class="verdict-btn" onclick="setVerdict(this,'misleading')">⚠ Misleading</div>
           <div class="verdict-btn" onclick="setVerdict(this,'unverifiable')">? Unverifiable</div>
         </div>
       </div>
-      <div class="report-field"><label class="report-label">Conclusion (3–5 sentences)</label><textarea class="report-textarea" id="fc-conclusion" placeholder="Write your conclusion explaining your verdict with reference to specific evidence."></textarea></div>
-      <div class="report-field"><label class="report-label">Media Literacy Reflection</label><textarea class="report-textarea" id="fc-reflection" placeholder="Why does this type of misinformation spread? Connect to filter bubble, echo chamber, or media bias." style="min-height:75px;"></textarea></div>
+      <div class="report-field"><label class="report-label" for="fc-conclusion">Conclusion (3–5 sentences)</label><textarea class="report-textarea" id="fc-conclusion" placeholder="Write your conclusion explaining your verdict with reference to specific evidence."></textarea></div>
+      <div class="report-field"><label class="report-label" for="fc-reflection">Media Literacy Reflection</label><textarea class="report-textarea" id="fc-reflection" placeholder="Why does this type of misinformation spread? Connect to filter bubble, echo chamber, or media bias." style="min-height:75px;"></textarea></div>
       <div class="report-actions">
         <button class="btn-secondary" onclick="clearReport()">Clear</button>
         <button class="btn-secondary" onclick="printFactCheckReport()">🖨 Print / PDF</button>
@@ -632,45 +672,45 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
   <div class="page-header">
     <button class="back-btn" onclick="showPage('home')">← Back to Overview</button>
     <h1>Further <em>Reading</em></h1>
-    <div class="sub">Curated Articles · BBC · The Guardian · Reuters · TED · UK Parliament · Gov.uk</div>
+    <div class="sub">Curated Articles · BBC · The Guardian · Reuters Institute · TED · UK Parliament · Gov.uk</div>
   </div>
   <div class="content-wrap">
     <p style="font-size:0.88rem;line-height:1.8;margin-bottom:2rem;color:#3a3530;">These are carefully selected articles and resources from reliable, high-quality sources — all at C1 level and directly relevant to the Abitur topics. Use them to deepen your understanding, gather examples for essays, or prepare for text analysis tasks. <span style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted);">All links open in a new tab ↗</span></p>
 
     <div class="section-label">🤥 Fake News &amp; Disinformation</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.65rem;margin-bottom:2rem;">
-      <a href="https://www.bbc.co.uk/news/av/uk-44552425" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent);">
-        <div class="reading-source">BBC News</div>
-        <div class="reading-title">Reality Check: How to spot fake news</div>
-        <div class="reading-desc">A practical BBC guide to identifying disinformation — ideal for Fact-Checking Lab preparation.</div>
+      <a href="https://www.bbc.co.uk/beyondfakenews/how-to-spot-fake-news-online" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent);">
+        <div class="reading-source">BBC — Beyond Fake News</div>
+        <div class="reading-title">How to spot 'fake news' online</div>
+        <div class="reading-desc">BBC Monitoring's disinformation specialist explains how to check sources, footage and images — ideal for Fact-Checking Lab preparation.</div>
         <div class="reading-tag">Beginner · Practical</div>
       </a>
       <a href="https://www.theguardian.com/media/2016/dec/18/what-is-fake-news-pizzagate" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent);">
         <div class="reading-source">The Guardian</div>
-        <div class="reading-title">What is fake news? The Pizzagate case explained</div>
-        <div class="reading-desc">The Guardian's account of how the Pizzagate disinformation campaign spread and caused real-world violence.</div>
+        <div class="reading-title">What is fake news? How to spot it and what you can do to stop it</div>
+        <div class="reading-desc">A 2016 explainer written after the Pizzagate conspiracy theory: where fabricated stories come from and how to stop them spreading.</div>
         <div class="reading-tag">Case Study · Medium</div>
       </a>
-      <a href="https://fullfact.org/about/fake-news/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent);">
+      <a href="https://fullfact.org/toolkit/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent);">
         <div class="reading-source">Full Fact (UK)</div>
-        <div class="reading-title">What do we mean by fake news?</div>
-        <div class="reading-desc">UK's leading fact-checking charity explains the terminology: fake news, disinformation, misinformation.</div>
+        <div class="reading-title">Misinformation Toolkit</div>
+        <div class="reading-desc">Practical guides from the UK fact-checking charity on spotting misleading claims, images and videos.</div>
         <div class="reading-tag">Definitions · C1</div>
       </a>
     </div>
 
     <div class="section-label">🤖 Deepfakes &amp; AI-Generated Media</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.65rem;margin-bottom:2rem;">
-      <a href="https://www.theguardian.com/technology/2023/jan/13/the-rise-of-deepfakes-how-worried-should-we-be" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#6b1a6b;">
-        <div class="reading-source">The Guardian</div>
-        <div class="reading-title">The rise of deepfakes — how worried should we be?</div>
-        <div class="reading-desc">An accessible overview of deepfake technology, its political dangers, and what detection looks like in 2023.</div>
+      <a href="https://www.theguardian.com/technology/2020/jan/13/what-are-deepfakes-and-how-can-you-spot-them" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#6b1a6b;">
+        <div class="reading-source">The Guardian (2020)</div>
+        <div class="reading-title">What are deepfakes – and how can you spot them?</div>
+        <div class="reading-desc">An accessible explainer on how deepfakes are made, why they matter politically, and how they can be detected.</div>
         <div class="reading-tag">Overview · C1</div>
       </a>
       <a href="https://www.gov.uk/government/publications/deepfakes-and-media-literacy/deepfakes-and-media-literacy" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#6b1a6b;">
-        <div class="reading-source">UK Government (2024)</div>
-        <div class="reading-title">Deepfakes and Media Literacy — Official Report</div>
-        <div class="reading-desc">A 2024 UK government report on the risks of deepfakes and the role of media literacy.</div>
+        <div class="reading-source">UK Government Office for Science (2025)</div>
+        <div class="reading-title">Deepfakes and media literacy</div>
+        <div class="reading-desc">A 2025 evidence summary on mis- and disinformation, voting behaviour and the role of media literacy.</div>
         <div class="reading-tag">Official Source · Advanced</div>
       </a>
       <a href="https://www.nytimes.com/interactive/2020/11/21/science/artificial-intelligence-fake-people-faces.html" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#6b1a6b;">
@@ -691,14 +731,14 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
       </a>
       <a href="https://www.theguardian.com/technology/2017/may/22/social-media-election-facebook-filter-bubbles" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#1a3c6b;">
         <div class="reading-source">The Guardian</div>
-        <div class="reading-title">How social media filter bubbles affect elections</div>
-        <div class="reading-desc">How algorithmic personalisation contributed to Brexit and the 2016 US election.</div>
+        <div class="reading-title">How social media filter bubbles and algorithms influence the election</div>
+        <div class="reading-desc">A 2017 report on how Facebook, algorithms and automated accounts shaped debate before the UK general election.</div>
         <div class="reading-tag">Analysis · C1</div>
       </a>
       <a href="https://commonslibrary.parliament.uk/research-briefings/cdp-2024-0003/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#1a3c6b;">
         <div class="reading-source">UK Parliament Library (2024)</div>
-        <div class="reading-title">Online Filter Bubbles and Misinformation</div>
-        <div class="reading-desc">A 2024 UK parliamentary research briefing — excellent for advanced argumentative essays.</div>
+        <div class="reading-title">Preventing misinformation and disinformation in online filter bubbles</div>
+        <div class="reading-desc">A January 2024 House of Commons Library debate pack — excellent for advanced argumentative essays.</div>
         <div class="reading-tag">Official · Advanced</div>
       </a>
     </div>
@@ -720,8 +760,14 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
       <a href="https://www.ted.com/talks/carole_cadwalladr_facebook_s_role_in_brexit_and_the_threat_to_democracy" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#b07c00;">
         <div class="reading-source">TED Talk — Carole Cadwalladr (15 min)</div>
         <div class="reading-title">Facebook's role in Brexit and the threat to democracy</div>
-        <div class="reading-desc">The Guardian journalist who broke Cambridge Analytica presents her evidence live at TED.</div>
+        <div class="reading-desc">The Observer journalist who broke the Cambridge Analytica story sets out her argument. Compare it with the UK regulator's 2020 findings (next card).</div>
         <div class="reading-tag">Video · Essential</div>
+      </a>
+      <a href="https://www.theguardian.com/uk-news/2020/oct/07/cambridge-analytica-did-not-misuse-data-in-eu-referendum-says-watchdog" target="_blank" rel="noopener" class="reading-card" style="border-top-color:#b07c00;">
+        <div class="reading-source">The Guardian (2020)</div>
+        <div class="reading-title">Cambridge Analytica did not misuse data in EU referendum, says watchdog</div>
+        <div class="reading-desc">The UK Information Commissioner's findings: the firm was not involved in the EU referendum campaign beyond initial enquiries.</div>
+        <div class="reading-tag">Follow-up · Critical Thinking</div>
       </a>
     </div>
 
@@ -729,19 +775,19 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.65rem;margin-bottom:2rem;">
       <a href="https://rsf.org/en/index" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent2);">
         <div class="reading-source">Reporters Without Borders</div>
-        <div class="reading-title">World Press Freedom Index 2024</div>
+        <div class="reading-title">World Press Freedom Index 2026</div>
         <div class="reading-desc">The definitive annual ranking of press freedom by country.</div>
         <div class="reading-tag">Data Source · Essential</div>
       </a>
       <a href="https://pressgazette.co.uk/news/uk-local-newspaper-closures-at-least-265-local-newspaper-titles-gone-since-2005-but-pace-of-decline-has-slowed/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent2);">
         <div class="reading-source">Press Gazette</div>
-        <div class="reading-title">265+ UK local papers closed since 2005</div>
-        <div class="reading-desc">Detailed data on UK local newspaper closures and their democratic implications.</div>
+        <div class="reading-title">At least 265 UK local newspaper titles gone since 2005</div>
+        <div class="reading-desc">Press Gazette's 2020 analysis of UK local newspaper closures and launches (net loss of 265 titles, 2005–2020).</div>
         <div class="reading-tag">Data · Exam Evidence</div>
       </a>
-      <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent2);">
-        <div class="reading-source">Reuters Institute, Oxford (2024)</div>
-        <div class="reading-title">Digital News Report 2024</div>
+      <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--accent2);">
+        <div class="reading-source">Reuters Institute, Oxford (2026)</div>
+        <div class="reading-title">Digital News Report 2026</div>
         <div class="reading-desc">The most comprehensive global survey of how people consume news.</div>
         <div class="reading-tag">Research · Advanced</div>
       </a>
@@ -749,22 +795,22 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
 
     <div class="section-label">🧠 Media Literacy &amp; Critical Thinking</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.65rem;margin-bottom:2rem;">
-      <a href="https://newslit.org/tips-tools/sift/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
-        <div class="reading-source">News Literacy Project (USA)</div>
+      <a href="https://www.bbc.co.uk/future/article/20240509-the-sift-strategy-a-four-step-method-for-spotting-misinformation" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
+        <div class="reading-source">BBC Future (2024)</div>
         <div class="reading-title">The SIFT Method: Stop, Investigate, Find, Trace</div>
-        <div class="reading-desc">A practical four-step framework for verifying online information.</div>
+        <div class="reading-desc">A practical four-step method for verifying online information, developed by digital literacy expert Mike Caulfield.</div>
         <div class="reading-tag">Practical Framework · Essential</div>
       </a>
-      <a href="https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
+      <a href="https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
         <div class="reading-source">ITU — UN Telecommunications Agency</div>
-        <div class="reading-title">Facts and Figures 2024: Internet Use</div>
+        <div class="reading-title">Facts and Figures 2026: Internet Use</div>
         <div class="reading-desc">Official UN data source for global internet user statistics.</div>
         <div class="reading-tag">Data Source · Official UN</div>
       </a>
-      <a href="https://www.theguardian.com/media/2019/aug/05/how-to-spot-fake-news-guide" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
-        <div class="reading-source">The Guardian</div>
-        <div class="reading-title">A complete guide to spotting fake news</div>
-        <div class="reading-desc">A comprehensive, readable guide covering all key strategies for identifying disinformation.</div>
+      <a href="https://www.theguardian.com/science/2023/apr/24/fake-or-fact-how-to-recognise-a-conspiracy-theory" target="_blank" rel="noopener" class="reading-card" style="border-top-color:var(--ink);">
+        <div class="reading-source">The Guardian (2023)</div>
+        <div class="reading-title">Fake or fact: how to recognise a conspiracy theory</div>
+        <div class="reading-desc">Why we are all susceptible to misinformation, and the rhetorical tricks that reveal a weak argument.</div>
         <div class="reading-tag">Guide · C1</div>
       </a>
     </div>
@@ -829,11 +875,11 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">New Media Professions</span><span class="g-arrow">▸</span></div>
-            <div class="g-body"><p>The digital shift created entirely new careers: <strong>Content Creator, Influencer, Social Media Manager, SEO Expert, Podcast Producer, Data Journalist</strong>.</p><div class="g-ex">A YouTuber with 2M subscribers has greater daily reach than many regional newspapers.</div></div>
+            <div class="g-body"><p>The digital shift created entirely new careers: <strong>Content Creator, Influencer, Social Media Manager, SEO Expert, Podcast Producer, Data Journalist</strong>.</p><div class="g-ex">A single creator with a large YouTube following can compete with regional newspapers for the same audience.</div></div>
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Decline of Print Media</span><span class="g-arrow">▸</span></div>
-            <div class="g-body"><p>Print circulation has <strong>fallen sharply since the 2000s</strong> as advertising migrated online. Many regional newspapers have closed.</p><div class="g-ex">Over 250 UK local papers closed between 2005–2020.</div></div>
+            <div class="g-body"><p>Print circulation has <strong>fallen sharply since the 2000s</strong> as advertising migrated online. Many regional newspapers have closed.</p><div class="g-ex">Press Gazette counted a net loss of 265 UK local newspaper titles between 2005 and August 2020.</div></div>
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Citizen Journalism</span><span class="g-arrow">▸</span></div>
@@ -842,6 +888,10 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">UGC — User-Generated Content</span><span class="g-arrow">▸</span></div>
             <div class="g-body"><p>Any content created and shared by <strong>ordinary users</strong> rather than professional media organisations.</p><div class="g-ex">TikTok videos, Instagram Reels, Reddit posts, YouTube vlogs, Wikipedia articles.</div></div>
+          </div>
+          <div class="g-item">
+            <div class="g-header" onclick="toggleG(this)"><span class="g-term">Platformisation &amp; AI Chatbots</span><span class="g-arrow">▸</span></div>
+            <div class="g-body"><p>News is increasingly reached via <strong>third-party platforms</strong> rather than directly from news brands. In 2026, social media and video networks overtook news websites and apps as the most used online news source; 10% now use <strong>AI chatbots</strong> for news weekly (<a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary" target="_blank" rel="noopener">Reuters Institute, 2026</a>).</p><div class="g-ex">Watching a news clip on YouTube or asking a chatbot to summarise the day's headlines instead of opening a news app.</div></div>
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Media Convergence</span><span class="g-arrow">▸</span></div>
@@ -881,7 +931,11 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Microtargeting</span><span class="g-arrow">▸</span></div>
-            <div class="g-body"><p>Using big data and psychological profiles to send <strong>personalised political messages</strong> to specific voter segments. Perfected by Cambridge Analytica using Facebook data in 2016.</p><div class="g-ex">Showing different Brexit messages to young urban voters vs. older rural voters based on their Facebook data.</div></div>
+            <div class="g-body"><p>Using personal data and profiles to send <strong>personalised political messages</strong> to specific voter segments. Cambridge Analytica claimed in 2016 that its psychological profiles made this especially effective; how much such targeting actually changes votes is <strong>disputed</strong>.</p><div class="g-ex">A campaign shows young urban voters and older rural voters different adverts on the same issue, based on data profiles.</div></div>
+          </div>
+          <div class="g-item">
+            <div class="g-header" onclick="toggleG(this)"><span class="g-term">Cambridge Analytica (Case Study)</span><span class="g-arrow">▸</span></div>
+            <div class="g-body"><p><strong>Documented:</strong> a personality app collected Facebook data by deceiving its users (<a href="https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-issues-opinion-order-against-cambridge-analytica-deceiving-consumers-about-collection-facebook" target="_blank" rel="noopener">US Federal Trade Commission, 2019</a>). Facebook estimated that <strong>up to 87 million</strong> people were affected, most of them friends of app users who had never used the app themselves (<a href="https://about.fb.com/news/2018/04/restricting-data-access/" target="_blank" rel="noopener">Facebook, 2018</a>). According to the UK Information Commissioner, the data passed on to the company related to about <strong>30 million US voters</strong> (<a href="https://committees.parliament.uk/publications/2848/standard/pdf/" target="_blank" rel="noopener">ICO, 2020</a>).</p><p><strong>Disputed:</strong> whether the targeting changed any votes. The political scientist Eitan Hersh told the US Senate that he had seen no evidence that it worked, but stressed how much remains unknown (<a href="https://www.judiciary.senate.gov/imo/media/doc/05-16-18%20Hersh%20Testimony1.pdf" target="_blank" rel="noopener">Hersh, 2018</a>). The ICO found that the company was not involved in the EU referendum campaign beyond initial enquiries, and that the Facebook data passed on could not have been used there.</p><div class="g-ex">Proven: data misuse. Unproven: decisive influence on Brexit or the 2016 US election.</div></div>
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Propaganda</span><span class="g-arrow">▸</span></div>
@@ -889,7 +943,7 @@ body::before { content:''; position:fixed; inset:0; background-image:repeating-l
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Press Freedom</span><span class="g-arrow">▸</span></div>
-            <div class="g-body"><p>The right to publish without government interference — a cornerstone of democracy. Under growing pressure from political interference, economic crisis in journalism, and platform dominance.</p><div class="g-ex">Reporters Without Borders: Finland #1, Germany #10, USA #55, Russia #164 (2024).</div></div>
+            <div class="g-body"><p>The right to publish without government interference — a cornerstone of democracy. Under growing pressure from political interference, economic crisis in journalism, and platform dominance.</p><div class="g-ex">RSF World Press Freedom Index 2026: Norway #1, Germany #14, UK #18, USA #64, Russia #172 (of 180).</div></div>
           </div>
           <div class="g-item">
             <div class="g-header" onclick="toggleG(this)"><span class="g-term">Cyberbullying &amp; Hate Speech</span><span class="g-arrow">▸</span></div>
@@ -916,20 +970,90 @@ function showPage(id) {
   if (f) f.style.display = (id === 'home') ? 'flex' : 'none';
   const nav = document.getElementById('nav-' + id);
   if (nav) nav.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: smoothB() });
+  if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('open'); sidebarState(); }
 }
 
 // ===== LIGHTBOX =====
-function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeMMPopup(); } });
+let lbReturn = null;
+function openLightbox(src, el) {
+  lbReturn = el || document.activeElement;
+  const img = document.getElementById('lightboxImg');
+  img.src = src; img.alt = (el && el.alt) || '';
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('zoomed'); document.getElementById('lbZoom').setAttribute('aria-pressed','false');
+  document.getElementById('lbZoom').textContent = 'Zoom to full size';
+  lb.classList.toggle('tall', /-mobile\.webp$/.test(src));
+  if (lb.classList.contains('tall')) { lb.classList.add('zoomed'); document.getElementById('lbZoom').setAttribute('aria-pressed','true'); document.getElementById('lbZoom').textContent = 'Fit to screen'; }
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  document.getElementById('lbZoom').focus();
+}
+function toggleZoom() {
+  const lb = document.getElementById('lightbox');
+  const z = lb.classList.toggle('zoomed');
+  const b = document.getElementById('lbZoom');
+  b.setAttribute('aria-pressed', z ? 'true' : 'false');
+  b.textContent = z ? 'Fit to screen' : 'Zoom to full size';
+}
+function closeLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  lb.classList.remove('open','zoomed'); document.body.style.overflow = '';
+  if (lbReturn && lbReturn.focus) lbReturn.focus();
+}
+function smoothB() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+function isMobile() { return window.innerWidth <= 768; }
+function sidebarState() {
+  const sb = document.getElementById('sidebar'); const open = sb.classList.contains('open');
+  document.getElementById('sidebarToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (isMobile() && !open) sb.setAttribute('inert',''); else sb.removeAttribute('inert');
+}
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar'); sb.classList.toggle('open'); sidebarState();
+  if (sb.classList.contains('open')) { const a = sb.querySelector('.nav-item.active') || sb.querySelector('[tabindex]'); if (a) a.focus(); }
+}
+window.addEventListener('resize', sidebarState);
+function drawerState(id, open, btnId) {
+  const d = document.getElementById(id);
+  if (open) { d.style.visibility = 'visible'; d.removeAttribute('inert'); const c = d.querySelector('button'); if (c) setTimeout(() => c.focus(), 50); }
+  else { d.setAttribute('inert',''); setTimeout(() => { if (d.style.right !== '0px' && d.style.right !== '0') d.style.visibility = 'hidden'; }, 350); const b = document.getElementById(btnId); if (b) b.focus(); }
+  const b = document.getElementById(btnId); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+const A11Y_SEL = '.nav-item, .sidebar-logo, .topic-btn, .mc-option, .term-item, .def-item, .verdict-btn, .g-header, img[onclick]';
+function enhance(root) {
+  (root || document).querySelectorAll(A11Y_SEL).forEach(el => {
+    if (el.tagName === 'BUTTON' || el.tagName === 'A') return;
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (el.classList.contains('g-header')) el.setAttribute('aria-expanded', el.parentElement.classList.contains('open') ? 'true' : 'false');
+    if (el.tagName === 'IMG' && !el.dataset.lbl) { el.dataset.lbl = '1'; el.setAttribute('aria-label', 'Enlarge: ' + (el.alt.split('.')[0] || 'image')); }
+  });
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.contains('active') ? n.setAttribute('aria-current','page') : n.removeAttribute('aria-current'));
+  document.querySelectorAll('.feedback').forEach(f => f.setAttribute('aria-live','polite'));
+}
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t.getAttribute && t.getAttribute('role') === 'button' && t.tagName !== 'BUTTON') {
+    e.preventDefault(); t.click();
+  }
+});
+document.addEventListener('click', e => {
+  const opt = e.target.closest && e.target.closest('.mc-option, .verdict-btn, #tflt, #tflf');
+  if (!opt) return;
+  setTimeout(() => {
+    const nb = ['mqNextBtn','t2qNextBtn','mcNextBtn','tfNextBtn'].map(i => document.getElementById(i)).find(b => b && b.offsetParent !== null && b.textContent);
+    if (nb) nb.focus();
+  }, 30);
+});
+new MutationObserver(() => enhance()).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+document.addEventListener('DOMContentLoaded', () => { enhance(); sidebarState(); drawerState('glossaryDrawer', false); drawerState('t2GlossaryDrawer', false); document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeMMPopup(); if (glossaryOpen) toggleGlossaryDrawer(); if (t2GlossaryOpen) toggleT2Glossary(); const sb = document.getElementById('sidebar'); if (isMobile() && sb.classList.contains('open')) { sb.classList.remove('open'); sidebarState(); document.getElementById('sidebarToggle').focus(); } } });
 
 // ===== GLOSSARY DRAWERS =====
 let glossaryOpen = false;
 function toggleGlossaryDrawer() {
   glossaryOpen = !glossaryOpen;
-  document.getElementById('glossaryDrawer').style.right = glossaryOpen ? '0' : '-380px';
+  document.getElementById('glossaryDrawer').style.right = glossaryOpen ? '0' : '-380px'; drawerState('glossaryDrawer', glossaryOpen, 'glossaryToggleBtn');
   document.getElementById('glossaryOverlay').classList.toggle('open', glossaryOpen);
   const btn = document.getElementById('glossaryToggleBtn');
   if (btn) btn.textContent = glossaryOpen ? '✕ Close' : '📖 Key Terms';
@@ -938,7 +1062,7 @@ function toggleGlossaryDrawer() {
 let t2GlossaryOpen = false;
 function toggleT2Glossary() {
   t2GlossaryOpen = !t2GlossaryOpen;
-  document.getElementById('t2GlossaryDrawer').style.right = t2GlossaryOpen ? '0' : '-380px';
+  document.getElementById('t2GlossaryDrawer').style.right = t2GlossaryOpen ? '0' : '-380px'; drawerState('t2GlossaryDrawer', t2GlossaryOpen, 't2GlossaryBtn');
   const btn = document.getElementById('t2GlossaryBtn');
   if (btn) btn.textContent = t2GlossaryOpen ? '✕ Close' : '📖 Key Terms';
 }
@@ -949,13 +1073,14 @@ function toggleG(header) {
   const isOpen = item.classList.contains('open');
   item.parentElement.querySelectorAll('.g-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
+  item.parentElement.querySelectorAll('.g-header').forEach(h => h.setAttribute('aria-expanded', h.parentElement.classList.contains('open') ? 'true' : 'false'));
 }
 
 // ===== FACT-CHECK =====
 let verdict = '';
 function setVerdict(el, v) {
-  document.querySelectorAll('.verdict-btn').forEach(b => b.classList.remove('selected', 'v-true', 'v-false', 'v-misleading', 'v-unverifiable'));
-  el.classList.add('selected', 'v-' + v);
+  document.querySelectorAll('.verdict-btn').forEach(b => { b.classList.remove('selected', 'v-true', 'v-false', 'v-misleading', 'v-unverifiable'); b.setAttribute('aria-pressed','false'); });
+  el.classList.add('selected', 'v-' + v); el.setAttribute('aria-pressed','true');
   verdict = v;
 }
 function clearReport() {
@@ -963,7 +1088,7 @@ function clearReport() {
     const e = document.getElementById(id);
     if (e) e.value = '';
   });
-  document.querySelectorAll('.verdict-btn').forEach(b => b.classList.remove('selected', 'v-true', 'v-false', 'v-misleading', 'v-unverifiable'));
+  document.querySelectorAll('.verdict-btn').forEach(b => { b.classList.remove('selected', 'v-true', 'v-false', 'v-misleading', 'v-unverifiable'); b.setAttribute('aria-pressed','false'); });
   verdict = '';
 }
 
@@ -1073,7 +1198,7 @@ function printFactCheckReport() {
 </body></html>`;
 
   const w = window.open('', '_blank', 'width=900,height=1100');
-  if (!w) { alert('Bitte Pop-ups für diese Seite erlauben, damit der Druckdialog geöffnet werden kann.'); return; }
+  if (!w) { alert('Please allow pop-ups for this page so that the print dialogue can open.'); return; }
   w.document.open();
   w.document.write(html);
   w.document.close();
@@ -1097,7 +1222,7 @@ const mmData = {
     tag: 'Central Developments',
     title: 'Central Developments',
     color: '#b07c00',
-    body: `<p>Three central structural shifts have defined the media landscape transformation:</p><p><strong>1. Decline in Print Circulation &amp; Ad Revenue</strong><br>As audiences moved online, print advertising revenue collapsed. Over 250 UK local newspapers closed between 2005–2020.</p><p><strong>2. Media Convergence</strong><br>Old outlets adopted online versions — newspapers now have websites, apps, YouTube channels, and podcasts. One organisation distributes across multiple platforms simultaneously.</p><p><strong>3. Evolution of the Professional World</strong><br>New professions emerged: Social Media Managers, SEO Experts, Professional Content Creators.</p><div style="margin-top:0.8rem;padding:0.6rem 0.8rem;background:#fffbf0;border-left:3px solid #b07c00;font-size:0.78rem;color:#5a3e00;"><strong>Exam tip:</strong> "Media convergence" and "decline of print" are frequently examined — know both the causes and consequences for democracy.</div>`
+    body: `<p>Three central structural shifts have defined the media landscape transformation:</p><p><strong>1. Decline in Print Circulation &amp; Ad Revenue</strong><br>As audiences moved online, print advertising revenue collapsed. Press Gazette counted a net loss of 265 UK local newspaper titles between 2005 and August 2020.</p><p><strong>2. Media Convergence</strong><br>Old outlets adopted online versions — newspapers now have websites, apps, YouTube channels, and podcasts. One organisation distributes across multiple platforms simultaneously.</p><p><strong>3. Evolution of the Professional World</strong><br>New professions emerged: Social Media Managers, SEO Experts, Professional Content Creators.</p><div style="margin-top:0.8rem;padding:0.6rem 0.8rem;background:#fffbf0;border-left:3px solid #b07c00;font-size:0.78rem;color:#5a3e00;"><strong>Exam tip:</strong> "Media convergence" and "decline of print" are frequently examined — know both the causes and consequences for democracy.</div>`
   },
   literacy: {
     tag: 'Media Literacy',
@@ -1136,16 +1261,16 @@ function closeMMPopup(e) {
 
 // ===== MINI QUIZ (Topic 1 Video) =====
 const mq = [
-  { q:"Traditional media uses a _______ communication model, where one broadcaster reaches a passive audience.", opts:["a many-to-many communication model, where every user can send and receive simultaneously","a one-to-many communication model, where one sender transmits to a large passive audience","a peer-to-peer communication model, where individuals exchange content directly","a many-to-one communication model, where audiences send feedback to a central broadcaster"], c:1, exp:"✓ Correct! Traditional media uses a one-to-many model — a single broadcaster reaches a large, passive audience with no real-time interaction." },
-  { q:"According to the video, which combination correctly describes a hallmark of MODERN digital media?", opts:["Fixed publication schedules and strict editorial gatekeeping by trained professional journalists","One-way communication from a central broadcaster to a passive mass audience worldwide","User-Generated Content, citizen journalism, and a 24/7 interactive news cycle","Centralised control of content by public broadcasters funded by government licence fees"], c:2, exp:"✓ Correct! The video lists UGC, citizen journalism, and a 24/7 news cycle as hallmarks of modern media." },
-  { q:"In the video, 'gatekeeping' refers to:", opts:["The process by which social media algorithms decide which content users see","The editorial process deciding which stories get published and how they are framed","Legal restrictions preventing journalists from reporting on government secrets","Technical barriers preventing citizens from accessing foreign news websites"], c:1, exp:"✓ Correct! Gatekeeping is editorial control over which stories are published — defining feature of traditional media." },
-  { q:"What does 'UGC' stand for?", opts:["Unified Global Content","Universal Graphics Channel","User-Generated Content — content created and shared by ordinary people, not professionals","Updated Government Communication"], c:2, exp:"✓ Correct! UGC = User-Generated Content. The foundation of social media." },
-  { q:"The video defines a 'Filter Bubble' as an algorithmically-created universe of information that…", opts:["exposes users to a wide range of opposing viewpoints","is managed by professional editors who curate reliable content","caters to your personal interests and past behaviour, gradually isolating you from other perspectives","is created by governments to control what citizens can access"], c:2, exp:"✓ Correct! The Filter Bubble narrows your information world through personalisation — a major risk of digital media." },
-  { q:"The video presents the digital media age as 'a double-edged sword'. What does this mean?", opts:["Digital media is only useful for entertainment, not serious journalism","Digital media offers significant benefits but also serious risks like misinformation","Digital media is a tool exclusively used by governments and corporations","Digital media has replaced all traditional media formats"], c:1, exp:"✓ Correct! Both opportunities (access, participation) and dangers (fake news, filter bubbles) coexist." },
-  { q:"Which definition best matches 'Echo Chamber' as shown in the video?", opts:["A sound studio used by broadcasters","A government censorship system amplifying approved political messages","A space where existing beliefs are reinforced through repetition and like-minded interaction, causing polarisation","A platform that exposes users to contradictory information"], c:2, exp:"✓ Correct! An Echo Chamber reinforces beliefs through repetition — leading to societal polarisation." },
-  { q:"What role do 'Citizen Journalists' play in the modern media landscape?", opts:["Trained professionals employed by broadsheet newspapers","Government-appointed media monitors","Ordinary people who report on and share news events via social media without formal training","Social media influencers paid by platforms to create sponsored news content"], c:2, exp:"✓ Correct! Citizen Journalists are ordinary people reporting in real time via social media — without formal training." },
-  { q:"'The Digital Disruption — The user takes control.' What shift does this describe?", opts:["Traditional broadcasters tightened editorial control using digital technology","Governments introduced regulation to restrict social media","The internet enabled ordinary users to create, publish, and share content without gatekeepers","News agencies replaced print with portals managed by professional journalists"], c:2, exp:"✓ Correct! Power transferred from professional gatekeepers to ordinary users." },
-  { q:"Traditional media relies on 'fixed schedules', while modern media features…", opts:["Strict editorial review cycles with weekly publication dates","A 24/7 instant news cycle driven by algorithms, social media, and real-time UGC","Monthly content plans approved by broadcasting regulators","Seasonal programming determined by advertising revenue"], c:1, exp:"✓ Correct! Modern media's 24/7 news cycle contrasts directly with traditional media's fixed schedules." }
+  { q:"Traditional media is based on _______.", opts:["a one-to-many model, in which one sender reaches a large, passive audience","a many-to-many model, in which every user can both send and receive content","a peer-to-peer model, in which individuals exchange content directly with each other","a many-to-one model, in which audiences mainly send feedback to a central broadcaster"], c:0, exp:"✓ Correct! Traditional media uses a one-to-many model — a single broadcaster reaches a large, passive audience with no real-time interaction." },
+  { q:"According to the video, which combination correctly describes a hallmark of MODERN digital media?", opts:["Fixed publication schedules and strict editorial gatekeeping by professional journalists","One-way communication from a central broadcaster to a passive mass audience","Centralised control of content by public broadcasters funded by licence fees","User-Generated Content, citizen journalism and a 24/7 interactive news cycle"], c:3, exp:"✓ Correct! The video lists UGC, citizen journalism and a 24/7 news cycle as hallmarks of modern media." },
+  { q:"In the video, 'gatekeeping' refers to…", opts:["the process by which social media algorithms decide which posts users see","the editorial process of deciding which stories are published and how","legal restrictions that stop journalists from reporting on state secrets","technical barriers that stop citizens from accessing foreign news websites"], c:1, exp:"✓ Correct! Gatekeeping is editorial control over which stories are published — a defining feature of traditional media." },
+  { q:"What does 'UGC' stand for?", opts:["Unified Global Content — material syndicated by international news agencies","Universal Graphics Channel — a format standard for online video platforms","User-Generated Content — material created and shared by ordinary people","Updated Government Communication — official statements released online"], c:2, exp:"✓ Correct! UGC = User-Generated Content. The foundation of social media." },
+  { q:"The video defines a 'Filter Bubble' as an algorithmically created universe of information that…", opts:["exposes users to a deliberately wide range of opposing viewpoints","is managed by professional editors who select only reliable content","is created by governments to control what their citizens can access","caters to your interests and past behaviour, isolating you from other views"], c:3, exp:"✓ Correct! The Filter Bubble narrows your information world through personalisation — a major risk of digital media." },
+  { q:"The video presents the digital media age as 'a double-edged sword'. What does this mean?", opts:["Digital media offers significant benefits but also serious risks such as misinformation","Digital media is mainly useful for entertainment rather than for serious journalism","Digital media is a tool that is used almost exclusively by governments and corporations","Digital media has now completely replaced all traditional media formats and outlets"], c:0, exp:"✓ Correct! Both opportunities (access, participation) and dangers (fake news, filter bubbles) coexist." },
+  { q:"Which definition best matches 'Echo Chamber' as shown in the video?", opts:["A recording studio that broadcasters use to improve the quality of their sound","A state censorship system that amplifies only officially approved political messages","A space where like-minded interaction reinforces existing beliefs, causing polarisation","A platform feature that deliberately shows users information that contradicts their views"], c:2, exp:"✓ Correct! An Echo Chamber reinforces beliefs through repetition — leading to societal polarisation." },
+  { q:"What role do 'Citizen Journalists' play in the modern media landscape?", opts:["They are trained professionals employed by broadsheet newspapers to cover local events","They are ordinary people who report and share news via social media without formal training","They are media monitors appointed by the government to check broadcasters for accuracy","They are influencers paid by platforms to produce sponsored news content for their followers"], c:1, exp:"✓ Correct! Citizen Journalists are ordinary people reporting in real time via social media — without formal training." },
+  { q:"'The Digital Disruption — The user takes control.' What shift does this describe?", opts:["Traditional broadcasters used digital technology to tighten their editorial control","Governments introduced new regulation to restrict the growth of social media","News agencies replaced print with online portals run by professional journalists","The internet let ordinary users create, publish and share content without gatekeepers"], c:3, exp:"✓ Correct! Power transferred from professional gatekeepers to ordinary users." },
+  { q:"Traditional media relies on 'fixed schedules', while modern media features…", opts:["a 24/7 instant news cycle driven by algorithms, social media and real-time UGC","strict editorial review cycles with weekly publication dates set by senior editors","monthly content plans that must be approved in advance by broadcasting regulators","seasonal programming that is determined mainly by expected advertising revenue"], c:0, exp:"✓ Correct! Modern media's 24/7 news cycle contrasts directly with traditional media's fixed schedules." }
 ];
 
 let mqCurrent = 0, mqScore = 0, mqAnswered = false;
@@ -1194,7 +1319,7 @@ function answerMQ(oi) {
   const fb = document.getElementById('mqFeedback');
   fb.className = `feedback ${correct ? 'correct' : 'wrong'}`;
   fb.style.display = 'block';
-  fb.textContent = correct ? q.exp : `✗ Not quite. ${q.exp}`;
+  fb.textContent = correct ? q.exp : `✗ Not quite. ${q.exp.replace(/^✓ Correct! /, '')}`;
   const nw = document.getElementById('mqNextWrap');
   nw.style.display = 'block';
   document.getElementById('mqNextBtn').textContent = mqCurrent < mq.length - 1 ? 'Next Question →' : 'See Results ✦';
@@ -1203,7 +1328,7 @@ function answerMQ(oi) {
 function nextMQ() {
   if (mqCurrent < mq.length - 1) {
     mqCurrent++; mqAnswered = false; renderMQQuestion();
-    document.getElementById('mqList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('mqList').scrollIntoView({ behavior: smoothB(), block: 'start' });
   } else {
     showMQResults();
   }
@@ -1230,14 +1355,14 @@ function resetMQ() {
 
 // ===== TOPIC 2 VIDEO QUIZ =====
 const t2q = [
-  { q:"What is a 'Filter Bubble', and who coined the term?", opts:["A government tool to censor harmful online content — coined by Mark Zuckerberg in 2009","An algorithmically personalised information universe that gradually isolates you from opposing views — coined by Eli Pariser in 2011","A social media feature allowing users to manually block offensive content — introduced by Twitter in 2014","A journalistic strategy of only covering stories relevant to a specific target audience"], c:1, exp:"✓ Correct! The Filter Bubble was coined by Eli Pariser in 2011. Algorithms narrow your information world until you only see content confirming existing views." },
-  { q:"What is the key difference between 'disinformation' and 'misinformation'?", opts:["Disinformation is spread online; misinformation is spread through print media only","Disinformation is always political; misinformation only concerns health topics","Disinformation is deliberately false and intended to deceive; misinformation is false but spread without deliberate intent","There is no real difference — both terms describe the same phenomenon"], c:2, exp:"✓ Correct! Intent is the key distinction. Disinformation = deliberate deception. Misinformation = false content shared in good faith." },
-  { q:"Cambridge Analytica harvested data from approximately how many Facebook users, and for what purpose?", opts:["1 million users — to improve Facebook's advertising algorithm","20 million users — to conduct academic research into online voting behaviour","87 million users — to build psychological profiles for microtargeted political advertising","500 million users — to sell personal data directly to foreign governments"], c:2, exp:"✓ Correct! Cambridge Analytica harvested 87 million Facebook profiles without consent for microtargeted political advertising in 2016." },
-  { q:"Which statement best describes an 'Echo Chamber'?", opts:["A broadcast studio designed to improve audio quality","A government censorship system amplifying approved political messages","An environment — social and/or algorithmic — where existing beliefs are only reinforced by like-minded interaction, leading to polarisation","A digital platform feature that deliberately exposes users to contradictory information"], c:2, exp:"✓ Correct! An Echo Chamber constantly reinforces your existing beliefs — never challenging them — increasing polarisation." },
-  { q:"Why are deepfakes considered particularly dangerous in a democratic context?", opts:["They are always created by professional studios and very expensive to produce","They can realistically show real people saying or doing things they never did — and are increasingly difficult to detect","They are only used for entertainment such as film parodies and comedy sketches","They are easy to identify because they always contain visible digital watermarks"], c:1, exp:"✓ Correct! Advancing AI makes deepfakes increasingly realistic and hard to detect — posing serious risks for elections and public trust." },
-  { q:"Which best describes the concept of 'framing' in media?", opts:["The physical layout and design of a newspaper page","The editorial decision to publish a story within a specific time frame","The way language, emphasis, and image selection shape the audience's perception — the same event looks completely different depending on the frame","A legal framework regulating how media must present political content during elections"], c:2, exp:"✓ Correct! Framing shapes perception: 'freedom fighter' vs. 'terrorist' — same person, same actions, opposite emotional responses." },
-  { q:"What is 'microtargeting', as used by Cambridge Analytica?", opts:["A journalism technique focusing investigative reporting on small local communities","A social media algorithm showing trending content to the largest possible audience","Sending different, psychologically tailored political messages to specific voter segments based on personal data profiles","A fact-checking method that targets and debunks specific viral misinformation stories"], c:2, exp:"✓ Correct! Microtargeting uses big data and psychological profiling to send personalised political messages to specific voter groups." },
-  { q:"Press freedom faces which combination of threats?", opts:["Too many journalists, oversaturation of news, and audiences reading too much","Economic pressure (collapsing ad revenue), political interference, and dominance of unverified social media content","Competition from public broadcasters, strict libel laws, and excess investigative journalism","Rising subscription prices, journalists working from home, and declining interest in print"], c:1, exp:"✓ Correct! Press freedom faces three major threats: economic crisis, political intimidation, and unverified social media content undermining trust in journalism." }
+  { q:"What is a 'Filter Bubble', and who coined the term?", opts:["A government tool for censoring harmful online content — coined by Mark Zuckerberg in 2009","A social media feature that lets users block offensive content — introduced by Twitter in 2014","A personalised information universe that isolates you from opposing views — coined by Eli Pariser in 2011","A journalistic strategy of covering only stories relevant to a target audience — coined by the BBC in 2005"], c:2, exp:"✓ Correct! The Filter Bubble was coined by Eli Pariser in 2011. Algorithms narrow your information world until you mainly see content confirming existing views." },
+  { q:"What is the key difference between 'disinformation' and 'misinformation'?", opts:["Disinformation is deliberately false and meant to deceive; misinformation is shared without that intent","Disinformation is spread online; misinformation is spread only through newspapers, radio and television","Disinformation is always political; misinformation only ever concerns health and science topics","There is no real difference — both terms describe exactly the same phenomenon in different countries"], c:0, exp:"✓ Correct! Intent is the key distinction. Disinformation = deliberate deception. Misinformation = false content shared in good faith." },
+  { q:"According to Facebook's 2018 estimate, data from how many users may have been improperly shared with Cambridge Analytica, and for what purpose?", opts:["About 1 million users — to help Facebook improve its own advertising algorithm","About 20 million users — to conduct academic research into online voting behaviour","About 500 million users — to sell personal data directly to foreign governments","Up to 87 million users — to build psychological profiles for microtargeted political ads"], c:3, exp:"✓ Correct! Up to 87 million is Facebook's highest estimate. According to the UK Information Commissioner (2020), the data passed on to the company related to about 30 million US voters. Whether the targeted ads changed any votes is disputed." },
+  { q:"Which statement best describes an 'Echo Chamber'?", opts:["A broadcast studio designed to improve the audio quality of radio programmes","An environment where like-minded interaction only reinforces existing beliefs","A government censorship system that amplifies officially approved political messages","A platform feature that deliberately exposes users to contradictory information"], c:1, exp:"✓ Correct! An Echo Chamber constantly reinforces your existing beliefs — never challenging them — and increases polarisation." },
+  { q:"Why are deepfakes considered particularly dangerous in a democratic context?", opts:["They are always produced by professional studios and are very expensive to make","They can realistically show people saying things they never said and are hard to detect","They are used only for entertainment, such as film parodies and comedy sketches","They are easy to identify because they always contain a clearly visible digital watermark"], c:1, exp:"✓ Correct! Advancing AI makes deepfakes increasingly realistic and hard to detect — posing serious risks for elections and public trust." },
+  { q:"Which best describes the concept of 'framing' in media?", opts:["The physical layout and visual design of a printed newspaper page","The editorial decision to publish a story within a specific time frame","A legal framework regulating how media present politics during elections","The way language, emphasis and images shape how an audience sees an event"], c:3, exp:"✓ Correct! Framing shapes perception: 'freedom fighter' vs. 'terrorist' — same person, same actions, opposite emotional responses." },
+  { q:"What is 'microtargeting', as used by Cambridge Analytica?", opts:["Sending tailored political messages to specific voter groups based on personal data","A journalism technique that focuses investigative reporting on small local communities","A social media algorithm that shows trending content to the largest possible audience","A fact-checking method that targets and debunks specific viral misinformation stories"], c:0, exp:"✓ Correct! Microtargeting uses personal data and profiling to send personalised political messages to specific voter groups." },
+  { q:"Press freedom faces which combination of threats?", opts:["Too many journalists, an oversupply of news and audiences who read too much","Competition from public broadcasters, very strict libel laws and far too much investigative work","Economic pressure, political interference and the dominance of unverified social media content","Rising subscription prices, journalists working from home and falling interest in print"], c:2, exp:"✓ Correct! Press freedom faces three major threats: economic crisis, political intimidation, and unverified social media content undermining trust in journalism." }
 ];
 
 let t2qCurrent = 0, t2qScore = 0, t2qAnswered = false;
@@ -1288,7 +1413,7 @@ function answerT2Q(oi) {
   const fb = document.getElementById('t2qFeedback');
   fb.className = `feedback ${correct ? 'correct' : 'wrong'}`;
   fb.style.display = 'block';
-  fb.textContent = correct ? q.exp : `✗ Not quite. ${q.exp}`;
+  fb.textContent = correct ? q.exp : `✗ Not quite. ${q.exp.replace(/^✓ Correct! /, '')}`;
   document.getElementById('t2qNextWrap').style.display = 'block';
   document.getElementById('t2qNextBtn').textContent = t2qCurrent < t2q.length - 1 ? 'Next Question →' : 'See Results ✦';
 }
@@ -1296,7 +1421,7 @@ function answerT2Q(oi) {
 function nextT2Q() {
   if (t2qCurrent < t2q.length - 1) {
     t2qCurrent++; t2qAnswered = false; renderT2Q();
-    document.getElementById('t2qList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('t2qList').scrollIntoView({ behavior: smoothB(), block: 'start' });
   } else {
     document.getElementById('t2qContainer').style.display = 'none';
     document.getElementById('t2qResults').style.display = 'block';
@@ -1325,27 +1450,27 @@ const pairs = [
 ];
 
 const mcQ = [
-  { q:"Which communication model is characteristic of traditional media such as television and print newspapers?", opts:["Many-to-many","Peer-to-peer","One-to-many","Many-to-one"], c:2, topic:"landscape", exp:"Traditional media uses a one-to-many model — one broadcaster reaches a large, passive audience." },
-  { q:"What does 'UGC' stand for in a media context?", opts:["Universal Global Content","User-Generated Content","Unified Graphics Channel","Updated Government Communication"], c:1, topic:"landscape", exp:"UGC (User-Generated Content) is content created and shared by ordinary users — the foundation of social media." },
-  { q:"What is a 'broadsheet' in the context of print media?", opts:["An online news portal","A quality newspaper focused on in-depth journalism","An advertising-free magazine","A state-run broadcaster"], c:1, topic:"landscape", exp:"Broadsheets (e.g. The Guardian, The Times) prioritise in-depth journalism and target educated readers." },
-  { q:"Over 250 UK local newspapers closed between 2005 and 2020. What was the main economic cause?", opts:["Rising printing costs","Advertising revenue migrating to online platforms","Government censorship laws","Declining interest in local news"], c:1, topic:"landscape", exp:"As audiences moved online, advertising revenue collapsed — the core economic cause of local newsroom closures." },
-  { q:"Which term describes the process by which traditional outlets now operate across print, web, podcast, and video simultaneously?", opts:["Media Bias","Gatekeeping","Media Convergence","Clickbait"], c:2, topic:"landscape", exp:"Media Convergence: traditional outlets adopted digital formats across multiple platforms." },
-  { q:"Which term describes the deliberate political manipulation of public opinion through repetition, emotional appeals, and slogans?", opts:["Media Bias","Framing","Propaganda","Spin Doctoring"], c:2, topic:"manipulation", exp:"Propaganda is the systematic, deliberate shaping of public opinion for political purposes." },
-  { q:"Approximately how many Facebook users had their data harvested by Cambridge Analytica without consent?", opts:["12 million","87 million","250 million","3 million"], c:1, topic:"manipulation", exp:"Cambridge Analytica harvested approximately 87 million Facebook profiles to build psychological voter profiles." },
-  { q:"Which term describes one-sided or selective reporting shaped by a media outlet's ownership or ideology?", opts:["Fake News","Media Bias","Clickbait","Infotainment"], c:1, topic:"manipulation", exp:"Media Bias is tendentious, one-sided coverage — a key concept for critical text analysis." },
-  { q:"What is the key distinction between 'disinformation' and 'misinformation'?", opts:["Disinformation is online only; misinformation appears in print","Disinformation is intentionally false; misinformation is false but spread without intent to deceive","Disinformation uses images; misinformation uses text only","There is no meaningful distinction"], c:1, topic:"manipulation", exp:"Intent is the key: disinformation = deliberate deception; misinformation = false content shared without knowing it is false." },
+  { q:"Which communication model is characteristic of traditional media such as television and print newspapers?", opts:["Many-to-many","Peer-to-peer","Many-to-one","One-to-many"], c:3, topic:"landscape", exp:"Traditional media uses a one-to-many model — one broadcaster reaches a large, passive audience." },
+  { q:"What does 'UGC' stand for in a media context?", opts:["User-Generated Content","Universal Global Content","Unified Graphics Channel","Updated Government Copy"], c:0, topic:"landscape", exp:"UGC (User-Generated Content) is content created and shared by ordinary users — the foundation of social media." },
+  { q:"What is a 'broadsheet' in the context of print media?", opts:["A free daily newspaper handed out at stations","A popular newspaper focused on celebrity stories","A quality newspaper focused on in-depth journalism","A weekly magazine funded entirely by advertising"], c:2, topic:"landscape", exp:"Broadsheets (e.g. The Guardian, The Times) prioritise in-depth journalism and target educated readers." },
+  { q:"Press Gazette counted a net loss of 265 UK local newspaper titles between 2005 and 2020. What was the main economic cause?", opts:["Sharply rising costs of paper and printing","Advertising revenue moving to online platforms","New government laws restricting local reporting","A general loss of interest in local affairs"], c:1, topic:"landscape", exp:"As audiences moved online, advertising revenue moved to digital platforms — the core economic cause of local newspaper closures." },
+  { q:"Which term describes the process by which traditional outlets now operate across print, web, podcast and video simultaneously?", opts:["Media Convergence","Media Fragmentation","Cross-Promotion","Platformisation"], c:0, topic:"landscape", exp:"Media Convergence: traditional outlets adopted digital formats across multiple platforms." },
+  { q:"Which term describes the deliberate political manipulation of public opinion through repetition, emotional appeals and slogans?", opts:["Media Bias","Framing","Spin Doctoring","Propaganda"], c:3, topic:"manipulation", exp:"Propaganda is the systematic, deliberate shaping of public opinion for political purposes." },
+  { q:"According to Facebook's own estimate, data from up to how many users may have been improperly shared with Cambridge Analytica?", opts:["12 million","87 million","250 million","3 million"], c:1, topic:"manipulation", exp:"Up to 87 million is Facebook's highest estimate (2018). The data misuse is documented. Its effect on elections remains disputed." },
+  { q:"Which term describes one-sided or selective reporting shaped by a media outlet's ownership or ideology?", opts:["Fake News","Clickbait","Media Bias","Infotainment"], c:2, topic:"manipulation", exp:"Media Bias is tendentious, one-sided coverage — a key concept for critical text analysis." },
+  { q:"What is the key distinction between 'disinformation' and 'misinformation'?", opts:["Disinformation appears online; misinformation appears in print","Disinformation is meant to deceive; misinformation is not","Disinformation uses images; misinformation uses text only","Disinformation is political; misinformation is commercial"], c:1, topic:"manipulation", exp:"Intent is the key: disinformation = deliberate deception; misinformation = false content shared without knowing it is false." },
   { q:"Which term describes users becoming trapped in an information environment reinforcing only their existing beliefs?", opts:["Astroturfing","Parasocial relationship","Filter Bubble","Cancel Culture"], c:2, topic:"manipulation", exp:"The Filter Bubble (Eli Pariser, 2011): algorithms personalise content until users are isolated from opposing viewpoints." },
-  { q:"Which function is associated with 'infotainment'?", opts:["Pure factual reporting","A blend of information and entertainment","Deliberate disinformation","State media censorship"], c:1, topic:"entertainment", exp:"Infotainment blends information and entertainment — a defining feature of modern TV formats." },
-  { q:"Press freedom is ranked annually by which organisation?", opts:["UNESCO","Reporters Without Borders","Amnesty International","The United Nations"], c:1, topic:"information", exp:"Reporters Without Borders publishes the annual World Press Freedom Index." },
+  { q:"Which function is associated with 'infotainment'?", opts:["Blending information and entertainment","Reporting facts without any commentary","Spreading deliberate disinformation","Censoring media on behalf of the state"], c:0, topic:"entertainment", exp:"Infotainment blends information and entertainment — a defining feature of modern TV formats." },
+  { q:"Which organisation publishes the annual World Press Freedom Index?", opts:["Committee to Protect Journalists","Amnesty International","UNESCO","Reporters Without Borders"], c:3, topic:"information", exp:"Reporters Without Borders (RSF) publishes the annual World Press Freedom Index. In 2026, Norway ranked first and the UK 18th." },
 ];
 
 const tfQ = [
-  { q:"The BBC is an example of a public broadcaster funded by licence fees.", a:true, topic:"landscape", exp:"Correct. The BBC is licence-fee-funded and politically independent — unlike commercial media funded by advertising." },
+  { q:"The BBC is an example of a public broadcaster funded by licence fees.", a:true, topic:"landscape", exp:"Correct. The BBC is licence-fee-funded and required to be impartial and independent of government — unlike commercial media funded by advertising." },
   { q:"The term 'Filter Bubble' was coined by Mark Zuckerberg.", a:false, topic:"manipulation", exp:"False. 'Filter Bubble' was coined in 2011 by internet activist and author Eli Pariser — not by Zuckerberg." },
   { q:"Traditional media mainly communicates using a 'many-to-many' model.", a:false, topic:"landscape", exp:"False. Traditional media uses a one-to-many model. The many-to-many model is characteristic of social media." },
   { q:"Freedom of the press is considered a fundamental democratic principle.", a:true, topic:"information", exp:"Correct. Press freedom is a cornerstone of liberal democracy — enabling journalists to hold power to account." },
   { q:"Fake news refers exclusively to content that is accidentally false.", a:false, topic:"manipulation", exp:"False. Fake news is typically deliberately false disinformation — intent to deceive is its defining feature." },
-  { q:"Cambridge Analytica used Facebook data to send personalised political advertising to specific voter groups.", a:true, topic:"manipulation", exp:"Correct. This microtargeting used psychological profiles built from 87 million Facebook users' data in 2016." },
+  { q:"Cambridge Analytica obtained data from millions of Facebook users who had not knowingly agreed to its use for political campaigning.", a:true, topic:"manipulation", exp:"Correct. The US Federal Trade Commission (2019) found that users had been deceived about the data collection. According to the UK Information Commissioner (2020), the data passed on related to about 30 million US voters. Whether the targeting changed election results is disputed." },
   { q:"An echo chamber is created exclusively by social media algorithms.", a:false, topic:"manipulation", exp:"False. Echo chambers operate both algorithmically AND socially — through like-minded communities that exclude dissenting voices." },
   { q:"The decline of local print newspapers creates regions with no independent coverage of local government.", a:true, topic:"landscape", exp:"Correct. These 'news deserts' are a serious democratic concern as local accountability journalism disappears." },
   { q:"Deepfakes can currently be detected with 100% accuracy using widely available tools.", a:false, topic:"manipulation", exp:"False. Deepfake detection remains an unsolved challenge — AI-generated content is increasingly indistinguishable from real footage." },
@@ -1442,7 +1567,7 @@ function finishMatching() {
     document.getElementById('phase-mc').style.display = 'block';
     setPhase(2);
     renderMCLive();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: smoothB() });
   }, 1200);
 }
 
@@ -1498,13 +1623,13 @@ function answerMCLive(oi) {
 function nextMCLive() {
   if (mcLiveCurrent < mcQ.length - 1) {
     mcLiveCurrent++; mcLiveAnswered = false; renderMCLive();
-    document.getElementById('mc-live-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('mc-live-list').scrollIntoView({ behavior: smoothB(), block: 'start' });
   } else {
     document.getElementById('phase-mc').style.display = 'none';
     document.getElementById('phase-tf').style.display = 'block';
     setPhase(3);
     renderTFLive();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: smoothB() });
   }
 }
 
@@ -1556,7 +1681,7 @@ function answerTFLive(v) {
 function nextTFLive() {
   if (tfLiveCurrent < tfQ.length - 1) {
     tfLiveCurrent++; tfLiveAnswered = false; renderTFLive();
-    document.getElementById('tf-live-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('tf-live-list').scrollIntoView({ behavior: smoothB(), block: 'start' });
   } else {
     showResults();
   }
@@ -1593,7 +1718,7 @@ function showResults() {
   document.getElementById('repeatSection').innerHTML = weak.length === 0
     ? `<p style="font-size:0.87rem;"><strong>✓ All areas covered!</strong> Focus on structuring essays and comments confidently.</p>`
     : `<p style="font-size:0.87rem;margin-bottom:0.6rem;">Revise these areas:</p><div class="repeat-topics">${weak.map(t => `<span class="topic-pill">${t}</span>`).join('')}</div>`;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: smoothB() });
 }
 
 function resetQuiz() {
@@ -1611,7 +1736,7 @@ function resetQuiz() {
   document.getElementById('progressBar').style.width = '0%';
   setPhase(1);
   buildMatching();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: smoothB() });
 }
 
 // ===== INITIALISE =====
@@ -1657,12 +1782,12 @@ document.addEventListener('DOMContentLoaded', function() {
     <span style="font-size:0.78rem;color:rgba(255,255,255,0.85);letter-spacing:0.05em;">© 2026 Christin-Maria Leukert</span>
   </div>
   <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
-    <div style="font-size:0.72rem;line-height:1.6;color:rgba(255,255,255,0.4);">
-      Explainer Videos &amp; Mind-Maps created with NotebookLM (Google) &nbsp;·&nbsp; Web design developed with Claude (Anthropic)
+    <div style="font-size:0.72rem;line-height:1.6;color:rgba(255,255,255,0.72);">
+      Explainer videos created with NotebookLM (Google) &nbsp;·&nbsp; Mind maps and web design developed with Claude (Anthropic) &nbsp;·&nbsp; Content revised with Perplexity Computer (Perplexity)
     </div>
     <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener"
-       style="display:flex;align-items:center;gap:0.4rem;text-decoration:none;color:rgba(255,255,255,0.4);font-size:0.72rem;white-space:nowrap;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="80" height="22" style="opacity:0.5;">
+       style="display:flex;align-items:center;gap:0.4rem;text-decoration:none;color:rgba(255,255,255,0.72);font-size:0.72rem;white-space:nowrap;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="80" height="22" style="opacity:0.85;">
         <rect width="150" height="42" rx="6" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
         <text x="8" y="26" font-family="monospace" font-size="14" fill="rgba(255,255,255,0.7)">CC</text>
         <circle cx="46" cy="21" r="9" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
@@ -1680,13 +1805,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- ===== GLOSSARY DRAWER (Topic 1) ===== -->
-<div id="glossaryDrawer" style="position:fixed;top:0;right:-380px;width:360px;height:100vh;background:var(--card-bg);border-left:2px solid var(--ink);z-index:300;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-4px 0 24px rgba(0,0,0,0.15);">
+<div id="glossaryDrawer" style="position:fixed;top:0;right:-380px;width:360px;max-width:100vw;visibility:hidden;height:100vh;background:var(--card-bg);border-left:2px solid var(--ink);z-index:300;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-4px 0 24px rgba(0,0,0,0.15);">
   <div style="background:var(--ink);color:var(--paper);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
     <div>
       <div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--highlight);margin-bottom:0.2rem;">Topic 1</div>
       <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Key Terms Glossary</div>
     </div>
-    <button onclick="toggleGlossaryDrawer()" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
+    <button onclick="toggleGlossaryDrawer()" aria-label="Close key terms" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
   </div>
   <div style="overflow-y:auto;flex:1;">
     <div class="g-acc">
@@ -1732,11 +1857,11 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">New Media Professions</span><span class="g-arrow">▸</span></div>
-        <div class="g-body"><p>The digital shift created entirely new careers: <strong>Content Creator, Influencer, Social Media Manager, SEO Expert, Podcast Producer, Data Journalist</strong>.</p><div class="g-ex">A YouTuber with 2M subscribers has greater daily reach than many regional newspapers.</div></div>
+        <div class="g-body"><p>The digital shift created entirely new careers: <strong>Content Creator, Influencer, Social Media Manager, SEO Expert, Podcast Producer, Data Journalist</strong>.</p><div class="g-ex">A single creator with a large YouTube following can compete with regional newspapers for the same audience.</div></div>
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Decline of Print Media</span><span class="g-arrow">▸</span></div>
-        <div class="g-body"><p>Print circulation has <strong>fallen sharply since the 2000s</strong> as advertising migrated online. Many regional newspapers have closed.</p><div class="g-ex">Over 250 UK local papers closed between 2005–2020.</div></div>
+        <div class="g-body"><p>Print circulation has <strong>fallen sharply since the 2000s</strong> as advertising migrated online. Many regional newspapers have closed.</p><div class="g-ex">Press Gazette counted a net loss of 265 UK local newspaper titles between 2005 and August 2020.</div></div>
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Citizen Journalism</span><span class="g-arrow">▸</span></div>
@@ -1745,6 +1870,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">UGC — User-Generated Content</span><span class="g-arrow">▸</span></div>
         <div class="g-body"><p>Any content created and shared by <strong>ordinary users</strong> rather than professional media organisations.</p><div class="g-ex">TikTok videos, Instagram Reels, Reddit posts, YouTube vlogs, Wikipedia articles.</div></div>
+      </div>
+      <div class="g-item">
+        <div class="g-header" onclick="toggleG(this)"><span class="g-term">Platformisation &amp; AI Chatbots</span><span class="g-arrow">▸</span></div>
+        <div class="g-body"><p>News is increasingly reached via <strong>third-party platforms</strong> rather than directly from news brands. In 2026, social media and video networks overtook news websites and apps as the most used online news source; 10% now use <strong>AI chatbots</strong> for news weekly (<a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary" target="_blank" rel="noopener">Reuters Institute, 2026</a>).</p><div class="g-ex">Watching a news clip on YouTube or asking a chatbot to summarise the day's headlines instead of opening a news app.</div></div>
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Media Convergence</span><span class="g-arrow">▸</span></div>
@@ -1756,13 +1885,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- ===== GLOSSARY DRAWER (Topic 2) ===== -->
-<div id="t2GlossaryDrawer" style="position:fixed;top:0;right:-380px;width:360px;height:100vh;background:var(--card-bg);border-left:2px solid var(--ink);z-index:300;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-4px 0 24px rgba(0,0,0,0.15);">
+<div id="t2GlossaryDrawer" style="position:fixed;top:0;right:-380px;width:360px;max-width:100vw;visibility:hidden;height:100vh;background:var(--card-bg);border-left:2px solid var(--ink);z-index:300;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-4px 0 24px rgba(0,0,0,0.15);">
   <div style="background:var(--ink);color:var(--paper);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
     <div>
       <div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--highlight);margin-bottom:0.2rem;">Topic 2</div>
       <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Key Terms Glossary</div>
     </div>
-    <button onclick="toggleT2Glossary()" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
+    <button onclick="toggleT2Glossary()" aria-label="Close key terms" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
   </div>
   <div style="overflow-y:auto;flex:1;">
     <div class="g-acc">
@@ -1792,7 +1921,11 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Microtargeting</span><span class="g-arrow">▸</span></div>
-        <div class="g-body"><p>Using big data and psychological profiles to send <strong>personalised political messages</strong> to specific voter segments. Perfected by Cambridge Analytica using Facebook data in 2016.</p><div class="g-ex">Showing different Brexit messages to young urban voters vs. older rural voters based on their Facebook data.</div></div>
+        <div class="g-body"><p>Using personal data and profiles to send <strong>personalised political messages</strong> to specific voter segments. Cambridge Analytica claimed in 2016 that its psychological profiles made this especially effective; how much such targeting actually changes votes is <strong>disputed</strong>.</p><div class="g-ex">A campaign shows young urban voters and older rural voters different adverts on the same issue, based on data profiles.</div></div>
+      </div>
+      <div class="g-item">
+        <div class="g-header" onclick="toggleG(this)"><span class="g-term">Cambridge Analytica (Case Study)</span><span class="g-arrow">▸</span></div>
+        <div class="g-body"><p><strong>Documented:</strong> a personality app collected Facebook data by deceiving its users (<a href="https://www.ftc.gov/news-events/news/press-releases/2019/12/ftc-issues-opinion-order-against-cambridge-analytica-deceiving-consumers-about-collection-facebook" target="_blank" rel="noopener">US Federal Trade Commission, 2019</a>). Facebook estimated that <strong>up to 87 million</strong> people were affected, most of them friends of app users who had never used the app themselves (<a href="https://about.fb.com/news/2018/04/restricting-data-access/" target="_blank" rel="noopener">Facebook, 2018</a>). According to the UK Information Commissioner, the data passed on to the company related to about <strong>30 million US voters</strong> (<a href="https://committees.parliament.uk/publications/2848/standard/pdf/" target="_blank" rel="noopener">ICO, 2020</a>).</p><p><strong>Disputed:</strong> whether the targeting changed any votes. The political scientist Eitan Hersh told the US Senate that he had seen no evidence that it worked, but stressed how much remains unknown (<a href="https://www.judiciary.senate.gov/imo/media/doc/05-16-18%20Hersh%20Testimony1.pdf" target="_blank" rel="noopener">Hersh, 2018</a>). The ICO found that the company was not involved in the EU referendum campaign beyond initial enquiries, and that the Facebook data passed on could not have been used there.</p><div class="g-ex">Proven: data misuse. Unproven: decisive influence on Brexit or the 2016 US election.</div></div>
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Propaganda</span><span class="g-arrow">▸</span></div>
@@ -1800,7 +1933,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Press Freedom</span><span class="g-arrow">▸</span></div>
-        <div class="g-body"><p>The right to publish without government interference — a cornerstone of democracy.</p><div class="g-ex">Reporters Without Borders: Finland #1, Germany #10, USA #55, Russia #164 (2024).</div></div>
+        <div class="g-body"><p>The right to publish without government interference — a cornerstone of democracy.</p><div class="g-ex">RSF World Press Freedom Index 2026: Norway #1, Germany #14, UK #18, USA #64, Russia #172 (of 180).</div></div>
       </div>
       <div class="g-item">
         <div class="g-header" onclick="toggleG(this)"><span class="g-term">Cyberbullying &amp; Hate Speech</span><span class="g-arrow">▸</span></div>
