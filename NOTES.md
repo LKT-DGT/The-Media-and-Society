@@ -46,7 +46,7 @@ Rollen und tabindex für alle klickbaren Elemente, Enter und Leertaste lösen si
 - Täuschung der App-Nutzer: US-Behörde FTC, 25.11.2019 (die Firma hat sich in dem Verfahren nicht verteidigt).
 - „Up to 87 million“ ist Facebooks Höchstschätzung. Die an die Firma weitergegebenen Daten betrafen laut ICO rund 30 Millionen registrierte US-Wähler (Schreiben vom 02.10.2020, Anhang 2, Abs. 18).
 - EU-Referendum: Das ICO-Schreiben ist die einzige Untersuchung dazu. Anhang 2, Abs. 19 nennt begrenzte Arbeit für Leave.EU mit UKIP-Mitgliederdaten (Angabe von Perplexity).
-- Der FTC-Link führt zur Pressemitteilung. Die Seite sperrt automatische Abrufe, bitte einmal von Hand öffnen.
+- Der FTC-Link führt zur Pressemitteilung. Von der Lehrkraft am 27.12.2026 geöffnet, er funktioniert.
 - Umstrittene Wirkung: Beleg ist jetzt Eitan Hersh, Aussage vor dem US-Senat, 16.05.2018.
 - Das Zitat „may have been an exaggeration“ bezieht sich im ICO-Schreiben auf die „5,000 data points“ und wurde entfernt.
 - Die Videofrage zu den 87 Millionen fragt jetzt nach Facebooks Schätzung. Antwort und Optionen sind gleich geblieben.
@@ -62,6 +62,57 @@ Rollen und tabindex für alle klickbaren Elemente, Enter und Leertaste lösen si
 **Abweichungen vom Design-System 1.4:** vier statt drei Absätze auf der Startseite (aktuelle Zahlen), 16 statt höchstens 15 Glossarbegriffe in Topic 1.
 
 **Test in Chromium, 1280 und 380 px:** alle 30 Multiple-Choice-Fragen und die Wahr/Falsch-Aussagen per Tastatur, Auswertung 30/30 und 0/30, kein Überlauf, keine JavaScript-Fehler.
+
+## Nachprüfung Filter Bubble, Echo Chamber und Fake News mit unabhängigen Quellen
+| Aussage | Unabhängige Quelle | Ergebnis |
+|---|---|---|
+| „Filter Bubble“ stammt von Eli Pariser, 2011 | Reuters Institute 2022: https://reutersinstitute.politics.ox.ac.uk/echo-chambers-filter-bubbles-and-polarisation-literature-review | Bestätigt |
+| Algorithmen zeigen nur Passendes, die andere Seite sieht man nie | Reuters Institute 2022 (keine Belege, eher etwas vielfältigere Nachrichtennutzung); Hartmann u. a., 129 Studien, kein Konsens: https://arxiv.org/abs/2407.06631 | Als Tatsache nicht haltbar, jetzt als strittige Theorie formuliert. Gegenstimme: Eine Übersicht zu Empfehlungssystemen sieht Filterblasen als belegt an: https://arxiv.org/html/2307.01221 |
+| Echokammern führen zu Polarisierung | Reuters Institute 2022 (gemischte Befunde; 6–8 % der Briten in parteipolitischen Echokammern); Nyhan u. a., Nature 2023 (kein messbarer Effekt, Studie in Zusammenarbeit mit Meta): https://www.nature.com/articles/s41586-023-06297-w | Als Tatsache nicht haltbar, jetzt als strittig formuliert |
+| Algorithmen sind politisch wirkungslos | Gauthier u. a., Nature 2026: https://link.springer.com/article/10.1038/s41586-026-10098-2 | Steht nicht auf der Seite und wäre auch falsch: Der Algorithmus von X verschob Meinungen nach rechts, ohne messbaren Effekt auf die affektive Polarisierung |
+| Disinformation und Misinformation unterscheiden sich durch die Absicht | Britische Regierung 2018: https://publications.parliament.uk/pa/cm201719/cmselect/cmcumeds/1630/163002.htm ; Europarat 2017: https://rm.coe.int/090000168076299d | Bestätigt. Der Europarat stellt auf die Schadensabsicht ab, die Regierung auf die Täuschungsabsicht |
+| „Fake News“ | wie oben | Hatte keinen eigenen Eintrag. Ein Hinweis auf den unscharfen Begriff steht jetzt im Eintrag „Disinformation vs. Misinformation“ |
+
+Geändert: drei Glossareinträge (Glossarseite und Drawer), zwei Zuordnungspaare, eine Hauptquizfrage mit Erklärung, zwei Wahr/Falsch-Erklärungen und vier Erklärungen zu Videofragen. Fragen und Optionen der Videoquizze blieben bei diesem Schritt unverändert (spätere Änderungen siehe unten).
+
+## Neue Quizfragen zu Filter Bubbles
+Im Hauptquiz ergänzt, beide unter dem Thema „manipulation“:
+1. Wirkung von Suchmaschinen und sozialen Netzwerken auf die Nachrichtennutzung, Lösung B. Beleg: Reuters Institute 2022, https://reutersinstitute.politics.ox.ac.uk/echo-chambers-filter-bubbles-and-polarisation-literature-review
+2. Warum die Forschung keinen Konsens hat, Lösung C. Beleg: Hartmann u. a., 129 Studien, https://arxiv.org/abs/2407.06631
+
+## Überarbeitung nach Gutachten (27.12.2026)
+- **Gatekeeping** (Glossar, Drawer, Zuordnung, zwei Mindmap-Texte, Erklärungen): nicht mehr „largely absent“ in digitalen Medien. Online können mehr Menschen veröffentlichen, die Sichtbarkeit hängt weiter von Auswahl ab. Belege: http://dx.doi.org/10.1080/21670811.2025.2450623 , https://www.nature.com/nature-index/topics/l4/gatekeeping-dynamics-in-digital-media
+- **Filter Bubble / Echo Chamber**: Auswahl durch ein System gegenüber Verstärkung in einer sozialen Gruppe, in Glossar, Drawer, Zuordnung, Quiz und Erklärungen gleich formuliert.
+- **Videofragen, geänderte Optionen**: (Video 1) Frage 3, Distraktor A ersetzt, weil die Auswahl durch Algorithmen heute auch als Gatekeeping gilt; Frage 7 „causing polarisation“ → „which may increase polarisation“; Frage 9 „without gatekeepers“ → „without editorial approval“. (Video 2) Frage 4 ohne „only“. Bitte mit dem Wortlaut der Videos abgleichen.
+- **Startseite**: Übergang von der Leitfrage zu den Zahlen; 54 % (Nutzung, ohne Zeitangabe) und 30 % (Hauptquelle) getrennt, beide mit 48 Märkten; Vertrauen 37 % mit Vergleichswert (zuvor drei Jahre 40 %, DNR 2026); 265 als Rückgang der Titelzahl.
+- **News deserts** (Wahr/Falsch): Schließung kann beitragen, führt aber nicht automatisch dazu. Beleg: 37 Bezirke, davon 27 ganz ohne lokales Medium, https://www.publicinterestnews.org.uk/blog/local-news-launches-closures-and-the-state-of-play-in-2025/
+- **Fact-Checking Lab, Claim 02**: jetzt ein konkreter Post (Hai in Houston, 28.08.2017) mit Lösungskontrolle: https://www.snopes.com/fact-check/shark-street-hurricane/ ; Wortlaut geprüft bei https://politifact.com/factchecks/2017/aug/28/blog-posting/there-are-no-sharks-swimming-streets-houston-or-an/ . X zeigt den Post ohne Anmeldung evtl. nicht an, deshalb steht ein Suchhinweis dabei.
+- **Sprache**: „the media“ als Plural, „Individuals and Society“, „People increasingly get their news through …“.
+- **Mindmap Topic 2**: neu erzeugt mit „Individuals and Society“ und „other people's privacy“ statt „personality rights“.
+- **Neu: „Vocabulary for Analysis and Discussion“** am Ende der Glossarseite: 12 Wendungen und 5 Satzmuster, jeweils mit englischer Erklärung (Vorgabe der Lehrkraft: Englisch–Englisch).
+
+## Zusammenführung (Claude, 27.12.2026)
+
+Die inhaltliche Überarbeitung von Perplexity beruhte auf einem älteren Stand. Sie wurde mit der veröffentlichten Fassung zusammengeführt, damit Mindmaps, Handyfassungen, Kontraste und Footer erhalten bleiben. An den Quellen gegengelesen: Reuters Institute 2022, Hartmann u. a., Nyhan u. a. (Nature 2023), PINF 2025. Quiz jetzt 32 Multiple-Choice-Fragen, A 8, B 8, C 8, D 8. Hauptquiz 32 von 32 und 0 von 32 getestet.
+
+## Fact-Checking Lab, Wortschatzübung, Lernweg (Claude, 27.12.2026)
+
+Grundsatz der Lehrkraft: Auf der Seite steht nur, was die Lernenden selbst auf richtig oder falsch überprüfen können. Der freie Bericht (Formular, Druckfunktion) ist entfernt und als Aufgabe für Moodle entworfen.
+
+| Claim | Urteil | Quelle |
+|---|---|---|
+| 01 5G | False | NBC News 2020 |
+| 02 Hai in Houston | False | PolitiFact 2017 (Snopes-Link entfernt, nicht geprüft) |
+| 03 BBC | False | National Audit Office 2025 und 2026 |
+| 04 Algorithmen und Wut | Misleading | Milli u. a., PNAS Nexus 2025 |
+| 05 Cambridge Analytica | Unverifiable | Hersh 2018, ICO 2020 |
+| 06 Online oder Fernsehen | Misleading | Muise u. a., Science Advances 2022 (nur USA, 2016–2019, ohne Smartphones) |
+
+- Die Urteile zu 04, 05 und 06 sind begründete Einordnungen. Dafür sind die vier Urteile im Methodenteil jetzt genau bestimmt; „Misleading“ heißt „partly accurate, but exaggerated or missing important context“.
+- Der Bericht des National Audit Office von 2026 wurde nur im Suchauszug gelesen.
+- Wortschatzübung: 12 neue Sätze zu den 12 Wendungen der Seite, je vier Auswahlmöglichkeiten.
+- Lernweg: die Haken gelten nur für den geöffneten Browser-Tab.
+- Test in Chromium, 1280 und 380 px: Claims 6/6 und 0/6, Wortschatz 12/12 und 0/12, Hauptquiz 32/32 und 0/32, kein Überlauf, keine JavaScript-Fehler.
 
 ## Nicht geprüft oder offen
 - Ob die Videofragen zum Inhalt der Videos passen.

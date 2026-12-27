@@ -3,10 +3,13 @@
 Interactive English learning site, C1 (single `index.html`, no framework).
 
 ## Contents
-- Two topics: The Changing Media Landscape, Impact on Individual & Society
+- Two topics: The Changing Media Landscape, Impact on Individuals and Society
 - Each topic: explainer video, video quiz, mind map with text version, key terms
-- Knowledge Quiz: 8 matching pairs, 12 multiple-choice questions, 10 true/false statements
-- Fact-Checking Lab with a printable report, Further Reading, Glossary
+- Knowledge Quiz: 8 matching pairs, 14 multiple-choice questions, 10 true/false statements
+- Learning path in five steps on the home page
+- Fact-Checking Lab: toolkit, method, six claims with verdict, evidence and source
+- Vocabulary for analysis and discussion (12 expressions, 5 sentence patterns, English–English) with a self-checking practice (12 sentences)
+- Further Reading and Glossary
 
 ## Files
 - `index.html` – the complete site
